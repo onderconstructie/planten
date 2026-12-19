@@ -83,6 +83,8 @@ svg.art{width:86cqw;height:auto;overflow:visible}
 .scene.on .flash{animation:flash .5s .4s 6 alternate}
 @keyframes flash{from{transform:scale(1)}to{transform:scale(1.18)}}
 /* lucht */
+.mlist{display:flex;flex-direction:column;gap:1.6cqw;width:100%}.mrow{display:grid;grid-template-columns:var(--rh) 1fr auto;align-items:center;gap:3cqw;text-align:left}.mrow svg{width:var(--rh);height:var(--rh)}.mrow b{font:800 7.4cqw/1 var(--display);color:var(--red)}.mrow span{font:700 6.4cqw/1 var(--hand);color:var(--ink)}
+.src{font:600 3.4cqw/1.2 var(--display);margin:0;opacity:.7;text-align:center}
 .src{display:flex;flex-direction:column;gap:2cqw;width:100%}
 .need{background:var(--leaf);color:var(--paper);border-radius:16px;padding:3cqw 5cqw;font:800 6.2cqw/1.1 var(--display);text-align:center;width:100%;box-sizing:border-box}
 .need small{display:block;font:700 6cqw/1 var(--hand);margin-top:1cqw}
@@ -338,6 +340,7 @@ def build_pilea():
 <g class="a d5"><path d="M190 150l50-22" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><path d="M240 128l22-10 4 8-22 10Z" fill="#cfd8dc" stroke="{INK}" stroke-width="3"/></g>
 <g class="a d6"><path d="M228 200h50l-6 34h-38Z" fill="#B5654A" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>{baby(253,200,1.3,'grow','animation-delay:3s')}</g></svg>
 <div class="col"><h2 class="a d1" style="font-size:10cqw">Stekken via<br>baby'tjes</h2><p class="note a d4" style="color:var(--leaf)">lossnijden</p></div>'''),
+      dict(dur=5400, bg='#FFFDF6', html=_air_scene({})),
       dict(dur=6500, bg=INK, dark=True, html=f'''{recap([('Blad','afstoffen','var(--leaf-lt)'),('Water','1x/week, kleine beetjes','#8FD3D5'),('Grond','licht vochtig, beter te droog','#E8C9A0'),('Licht','indirect, maar wel veel','var(--sun)'),('Stekken',"baby'tjes lossnijden",'#CDB4F5'),('Bijnaam','pannenkoekenplant','#F59AA5')])}
 <p class="note a d6" style="color:var(--desk);font-size:9cqw">Pilea peperomioides</p>'''),
     ]
@@ -456,8 +459,8 @@ def build_chloro():
     page('graslelie', 'Graslelie in een minuutje',
          'Geanimeerde explainer over de graslelie of spinnenplant (Chlorophytum comosum), gemaakt op basis van een handgetekende plantenfiche.', scenes)
 
-build_pilea(); build_sans(); build_chloro()
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newplants.py')).read())
+build_pilea(); build_sans(); build_chloro()
 # ---------- OVERZICHT ----------
 
 FI_LEAF = f'<g id="fl"><path d="M0 0C-38-18-40-70 0-100C40-70 38-18 0 0Z" fill="#8ED19B" stroke="{INK}" stroke-width="4"/><path d="M0-4V-92" stroke="#2E9E4F" stroke-width="3.5"/></g>'
@@ -488,7 +491,7 @@ PLANTS = [
 ]
 for _p in NEW:
     PLANTS.append(dict(slug=_p['slug'], name=_p['name'], sci=_p['sci'], tint='#DDEFD8', art=_p['art'], vb='0 0 300 335',
-                       licht_txt=_p['tagtxt'], water_txt='', lucht=False, toxic=bool(_p.get('tox')) and not _p['tox'][0].startswith('Niet'),
+                       licht_txt=_p['tagtxt'], water_txt='', lucht=bool(_p.get('air')), toxic=bool(_p.get('tox')) and not _p['tox'][0].startswith('Niet'),
                        spot=_p['spot'], tagtxt=_p['tagtxt'], ghosts=_p.get('ghosts', []), hang=_p.get('hang', False)))
 
 ICON = {
@@ -498,6 +501,7 @@ ICON = {
 }
 
 def room_svg(links):
+    _lk = lambda slug: (ARTIFACT_LINKS.get(slug, "#") if ARTIFACT else f"{slug}/")
     I = INK
     WALL, ARCH, OAK, OAKLINE = '#F6EFE2', '#E9A27F', '#EBCB9C', '#D2A774'
     boards = ''.join(f'<path d="M{x} 560L{x + (x - 600) * 0.35:.0f} 700" stroke="{OAKLINE}" stroke-width="3"/>' for x in range(-100, 1400, 110))
@@ -567,6 +571,7 @@ def room_svg(links):
 <circle cx="822" cy="440" r="26" fill="#9BB9EE" stroke="{I}" stroke-width="5"/>
 <rect x="972" y="414" width="52" height="52" rx="12" fill="#E39B7B" stroke="{I}" stroke-width="5" transform="rotate(8 998 440)"/>
 <path d="M784 556l-6 22M1036 556l6 22" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
+{serre_svg()}
 <!-- kat -->
 <g class="cat" opacity="0" transform="translate(127 596)">
 <g class="walk"><path class="tail" d="M-34 -30q-26-6-30-32" fill="none" stroke="var(--cat)" stroke-width="9" stroke-linecap="round"/>
@@ -582,13 +587,21 @@ def room_svg(links):
 <circle r="15" fill="var(--cat)" stroke="{I}" stroke-width="4"/><path d="M-8 0q3 3 6 0M2 0q3 3 6 0" stroke="{I}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
 <text class="zzz" x="-30" y="-44" style="font:700 26px var(--hand)" fill="{I}">z z</text></g>
 </g>
-{serre_svg()}<rect class="nightveil" width="{ROOM_W}" height="700" fill="#1F2A4D" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
+{kattenbak_voor()}<rect class="nightveil" width="{ROOM_W}" height="700" fill="#1F2A4D" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
 <!-- labels -->
 <text x="1032" y="46" class="lbl" fill="{I}" opacity=".7" style="font-size:28px">donkere hoek</text>
 <text x="548" y="606" class="lbl" fill="#9A7400">licht</text>
 <!-- vrij plekje op de vensterbank -->
-<g class="free"><path d="M352 404h44l-6 -30h-32Z" fill="none" stroke="{I}" stroke-width="4" stroke-dasharray="6 6" stroke-linejoin="round"/>
-<text x="374" y="368" text-anchor="middle" class="lbl" style="font-size:30px">?</text></g>'''
+<g class="free" role="button" tabindex="0" aria-label="Vrij plekje: welke plant past hier?" aria-expanded="false"><title>Welke plant past hier?</title>
+<rect x="336" y="330" width="76" height="80" fill="transparent"/>
+<path d="M352 404h44l-6 -30h-32Z" fill="none" stroke="{I}" stroke-width="4" stroke-dasharray="6 6" stroke-linejoin="round"/>
+<text x="374" y="368" text-anchor="middle" class="lbl" style="font-size:30px">?</text></g>
+<g class="freetip" opacity="0" visibility="hidden">
+<path d="M218 96H530A16 16 0 0 1 546 112V306A16 16 0 0 1 530 322H392L374 342 356 322H218A16 16 0 0 1 202 306V112A16 16 0 0 1 218 96Z" fill="#FFFDF6" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
+<text x="374" y="130" text-anchor="middle" style="font:800 22px var(--display)" fill="{I}">Vrij plekje</text>
+<text x="374" y="156" text-anchor="middle" style="font:700 22px var(--hand)" fill="{I}">veel licht achter vitrage. Past hier:</text>
+<a class="fl" href="{_lk("koffieplant")}"><rect x="232" y="170" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="198" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Koffieplant &#8594;</text></a><a class="fl" href="{_lk("clusia")}"><rect x="232" y="218" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="246" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Clusia &#8594;</text></a><a class="fl" href="{_lk("pothos")}"><rect x="232" y="266" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="294" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Pothos &#8594;</text></a>
+</g>'''
     def one(pl, x, y, s, hang, ghost, href, plain):
         h = ''
         if hang:
@@ -610,7 +623,9 @@ def room_svg(links):
         for gx, gy, gs, gh in pl.get('ghosts', []):
             ghosts += one(pl, gx, gy, gs, gh, True, href, plain)
     plants = ghosts + plants
-    return f'<svg class="room" viewBox="0 0 {ROOM_W} 700" role="group" aria-label="Living met de planten op hun plek">{base}{plants}</svg>'
+    i0 = base.index('<g class="freetip"'); i1 = base.index('</g>', base.rindex('</a>', i0)) + 4
+    tip = base[i0:i1]; base = base[:i0] + base[i1:]
+    return f'<svg class="room" viewBox="0 0 {ROOM_W} 700" role="group" aria-label="Living met de planten op hun plek">{base}{plants}{tip}</svg>'
 
 OV_CSS = r"""
 :root{--desk:#FFD60A;--ink:#141414;--paper:#FFFDF6;--leaf:#2E9E4F;--red:#D8263A;--purple:#5B2A9E;
@@ -632,6 +647,7 @@ svg.room{display:block;height:clamp(380px,68vh,600px);width:auto;max-width:none}
 .mini.moved .hand{opacity:0;transition:opacity .4s;animation:none}
 @keyframes nudge{0%,100%{transform:translateX(-12px) rotate(-8deg)}50%{transform:translateX(12px) rotate(8deg)}}
 .mini.off{display:none}
+svg.room .free{cursor:pointer;outline:none}svg.room .free:hover path,svg.room .free:focus-visible path{stroke:#5B2A9E;stroke-width:6}svg.room .freetip{transition:opacity .25s}svg.room .freetip.on{opacity:1;visibility:visible}svg.room .freetip .fl:hover rect{fill:#1E7A3C}svg.room .freetip .fl:focus-visible rect{stroke:#5B2A9E;stroke-width:6}
 svg.room .lbl{font:700 34px var(--hand)}
 svg.room .gust{stroke-dasharray:120;stroke-dashoffset:120;animation:gust 1.6s ease-out infinite}
 svg.room .gust:nth-of-type(2){animation-delay:.5s}svg.room .gust:nth-of-type(3){animation-delay:1s}
@@ -660,6 +676,11 @@ svg.room .knob{transform-box:fill-box;transform-origin:center}
 svg.room .rain path{animation:rain .7s linear infinite}
 svg.room .rain path:nth-child(3n){animation-delay:-.25s}svg.room .rain path:nth-child(3n+1){animation-delay:-.5s}
 @keyframes rain{from{transform:translate(0,-60px)}to{transform:translate(-16px,60px)}}
+svg.room .kbak .sand path{opacity:0}svg.room .kbak .sand.on path{animation:sand .32s ease-out infinite}svg.room .kbak .sand.on path:nth-child(2n){animation-delay:.12s}
+@keyframes sand{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),-34px)}}
+svg.room .kbak .stink{opacity:0;transition:opacity .6s}svg.room .kbak .stink.on{opacity:1}svg.room .kbak .stink path{animation:stink 1.6s ease-in-out infinite alternate}svg.room .kbak .stink path:nth-child(2){animation-delay:-.5s}svg.room .kbak .stink path:nth-child(3){animation-delay:-1s}
+@keyframes stink{to{transform:translateY(-10px)}}
+svg.room .kbak path{transform-box:fill-box}
 svg.room .cat{--cat:#E39B5B;--spot:#F2C08F;pointer-events:none;outline:none}
 svg.room .cat.home{pointer-events:auto;cursor:pointer}
 svg.room .cat.home:hover .lie{filter:drop-shadow(0 0 6px rgba(255,214,10,.9))}
@@ -672,7 +693,7 @@ svg.room .cat .tail2{transform-box:fill-box;transform-origin:0 100%;animation:ta
 @keyframes tailx{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
 svg.room .cat .zzz{animation:zzz 3.6s ease-in-out infinite}
 @keyframes zzz{0%{opacity:0;transform:translate(0,6px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(10px,-14px)}}
-.minisvg .cat,.minisvg .bus{display:none}
+.minisvg .freetip,.minisvg .cat,.minisvg .bus,.minisvg .kbak .sand,.minisvg .kbak .stink{display:none}.minisvg .minicat{transition:opacity .3s}
 @keyframes beam{0%,100%{opacity:.36}50%{opacity:.52}}
 .minisvg .sway,.minisvg .swing,.minisvg .beam,.minisvg .enter,.minisvg .lift{animation:none!important}
 .pl .hit{fill:transparent}
@@ -764,7 +785,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
 (function(){
  // start de kamer op gsm bij het raam, zodat je meteen planten ziet
  const w=document.querySelector('.roomwrap'),mini=document.getElementById('mini'),vp=document.getElementById('vp');
- (()=>{const bs=[...document.querySelectorAll('.rooms button')];const k=()=>w.scrollWidth/3240;
+ (()=>{const bs=[...document.querySelectorAll('.rooms button')];const k=()=>w.scrollWidth/3460;
   bs.forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.x*k();w.scrollTo({left:x?Math.min(x,w.scrollWidth-w.clientWidth):0,behavior:'smooth'})}));
   const upd=()=>{const mid=(w.scrollLeft+w.clientWidth/2)/k();bs.forEach(b=>b.setAttribute('aria-pressed',String((mid>=1236)===(+b.dataset.x>0))))};w.addEventListener('scroll',upd,{passive:true});upd();})();
  let start=0;
@@ -772,7 +793,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
   const over=w.scrollWidth>w.clientWidth+2;mini.classList.toggle('off',!over);if(!over)return;
   const mw=mini.clientWidth;vp.style.width=(w.clientWidth/w.scrollWidth*mw)+'px';vp.style.left=(w.scrollLeft/w.scrollWidth*mw)+'px';
  }
- try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/3240*w.scrollWidth-w.clientWidth/2); }catch(e){}
+ try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/3460*w.scrollWidth-w.clientWidth/2); }catch(e){}
  start=w.scrollLeft;sync();
  w.addEventListener('scroll',()=>{sync();if(Math.abs(w.scrollLeft-start)>20)mini.classList.add('moved')},{passive:true});
  window.addEventListener('resize',sync);
@@ -848,6 +869,13 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
  }
  setTimeout(drive,5000+Math.random()*6000);
 
+ // vrij plekje op de vensterbank
+ (()=>{const f=$('.free'),tip=$('.freetip');if(!f||!tip)return;
+  const set=o=>{tip.classList.toggle('on',o);tip.setAttribute('visibility',o?'visible':'hidden');f.setAttribute('aria-expanded',String(o))};
+  f.addEventListener('click',e=>{e.stopPropagation();set(!tip.classList.contains('on'))});
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!tip.classList.contains('on'))}});
+  document.addEventListener('click',e=>{if(!tip.contains(e.target)&&!f.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
  // deur + kat
  const door=$('.door'),cat=$('.cat'),walk=cat.querySelector('.walk'),lie=cat.querySelector('.lie');
  const FUR=[['#E39B5B','#F2C08F','rosse'],['#2B2826','#4A4440','zwarte'],['#9AA0A6','#C5CACE','grijze'],['#FFFDF6','#2B2826','zwart-witte'],['#E8D7BC','#B48B62','crèmekleurige']];
@@ -863,18 +891,40 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
     p<1?requestAnimationFrame(step):res()})(t0)})}
  const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
  function setDoor(o){door.classList.toggle('open',o);door.setAttribute('aria-label',o?'Sluit de deur':'Open de deur')}
+ const mini_=document.querySelector('.minisvg');let mdot=null;
+ if(mini_){mdot=document.createElementNS('http://www.w3.org/2000/svg','circle');mdot.setAttribute('r','30');mdot.setAttribute('class','minicat');mdot.setAttribute('stroke','#141414');mdot.setAttribute('stroke-width','8');mdot.style.opacity=0;mini_.appendChild(mdot)}
+ const _place=place;place=function(){_place();if(mdot){mdot.setAttribute('cx',pos.x);mdot.setAttribute('cy',pos.y-30);mdot.setAttribute('fill',FUR[furI][0]);mdot.style.opacity=cat.style.opacity}};
+ const box=$('.kbak'),sand=box?box.querySelector('.sand'):null,stink=box?box.querySelector('.stink'):null;
+ async function walkTo(tx,ty,speed){cat.classList.add('walking');walk.style.opacity=1;lie.style.opacity=0;await move(tx,ty,Math.max(350,Math.hypot(tx-pos.x,ty-pos.y)/(speed||.45)));cat.classList.remove('walking')}
+ async function hop(tx,ty,arc){cat.classList.remove('walking');await move(tx,ty,RM?0:620,arc||70)}
+ function settle(){walk.style.opacity=0;lie.style.opacity=1;pos.f=Math.random()<.5?1:-1;place();state='in';busy=false;door.setAttribute('aria-label','Open de deur: de kat gaat weer weg');
+  cat.classList.add('home');cat.setAttribute('tabindex','0');cat.setAttribute('role','button');cat.setAttribute('aria-label','Jaag de '+FUR[furI][2]+' kat buiten')}
+ async function toSofa(){const [tx,ty]=SPOTS[Math.floor(Math.random()*SPOTS.length)];await walkTo(tx-70,610);await hop(tx,ty);settle()}
+ async function vensterbank(){                       // op de vensterbank van het eerste raam
+  await walkTo(250,612);await hop(312,400,80);
+  await walkTo(470,400,.2);pos.f=1;place();await wait(2600);   // naar buiten kijken
+  await walkTo(330,400,.2);await wait(900);
+  if(Math.random()<.5){settle();return true}                    // blijft in het zonnetje liggen
+  await hop(250,612,30);return false}
+ async function kattenbak(){                          // helemaal achteraan zijn gevoeg doen
+  await walkTo(3250,610);await hop(3350,606,60);pos.f=-1;place();
+  sand&&sand.classList.add('on');await wait(1300);sand&&sand.classList.remove('on');
+  await wait(900);stink&&stink.classList.add('on');await wait(2600);
+  pos.f=1;place();sand&&sand.classList.add('on');await wait(1100);sand&&sand.classList.remove('on');
+  await hop(3440,612,50);setTimeout(()=>stink&&stink.classList.remove('on'),3000);
+  setDoor(true);await walkTo(127,600,.6);cat.style.opacity=0;place();await wait(300);setDoor(false);state='out';busy=false;door.setAttribute('aria-label','Open de deur')}
  async function comeIn(){
-  busy=true;furI=(furI+1)%FUR.length;spotI=Math.floor(Math.random()*SPOTS.length);
+  busy=true;furI=(furI+1)%FUR.length;
   const [c,sp]=FUR[furI];cat.style.setProperty('--cat',c);cat.style.setProperty('--spot',sp);
   door.setAttribute('aria-label','Er komt een '+FUR[furI][2]+' kat binnen');
   setDoor(true);await wait(700);
-  pos.x=127;pos.y=600;pos.f=1;place();walk.style.opacity=1;lie.style.opacity=0;cat.style.opacity=1;cat.classList.add('walking');
-  if(Math.random()<.4){await move(560,668,1700);cat.classList.remove('walking');await wait(1600);cat.classList.add('walking')}   // even in het zonnetje
-  const [tx,ty]=SPOTS[spotI];
-  await move(tx-70,610,1800);cat.classList.remove('walking');
-  await move(tx,ty,650,70);walk.style.opacity=0;lie.style.opacity=1;pos.f=Math.random()<.5?1:-1;place();
-  setDoor(false);state='in';busy=false;door.setAttribute('aria-label','Open de deur: de kat gaat weer weg');
-  cat.classList.add('home');cat.setAttribute('tabindex','0');cat.setAttribute('role','button');cat.setAttribute('aria-label','Jaag de '+FUR[furI][2]+' kat buiten');
+  pos.x=127;pos.y=600;pos.f=1;cat.style.opacity=1;place();walk.style.opacity=1;lie.style.opacity=0;
+  setTimeout(()=>{if(state!=='out'||busy)setDoor(false)},2600);
+  if(Math.random()<.4){await walkTo(560,668);await wait(1600)}   // even in het zonnetje
+  const r=Math.random();
+  if(r<.34){await kattenbak();return}
+  if(r<.67&&await vensterbank())return;
+  await toSofa();
  }
  async function goOut(shoo){
   busy=true;cat.classList.remove('home');cat.removeAttribute('tabindex');cat.removeAttribute('role');cat.removeAttribute('aria-label');

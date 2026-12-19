@@ -357,6 +357,40 @@ def _tox_scene(title, note):
 <svg class="art" viewBox="0 0 300 240" aria-hidden="true" style="width:72cqw"><g transform="translate(-50 0)">{CAT_HEAD}</g><g class="a d2">{ghs(214,110,1.05,SKULL)}</g></svg>
 <div class="col"><h2 class="a d2" style="font-size:10cqw">{title}</h2>{n}</div>'''
 
+MOLS = {'benzeen': ('Benzeen', 'C₆H₆'), 'tolueen': ('Tolueen', 'C₇H₈'), 'xyleen': ('Xyleen', 'C₈H₁₀'),
+        'ethylbenzeen': ('Ethylbenzeen', 'C₈H₁₀'), 'formaldehyde': ('Formaldehyde', 'CH₂O'),
+        'tce': ('Trichloorethyleen', 'C₂HCl₃'), 'ammoniak': ('Ammoniak', 'NH₃')}
+
+def _mol_icon(k):
+    R = '#D8263A'
+    if k in ('benzeen', 'tolueen', 'xyleen', 'ethylbenzeen'):
+        sub = {'benzeen': '', 'tolueen': f'<path d="M0 -26V-44" stroke="{R}" stroke-width="4"/>',
+               'xyleen': f'<path d="M0 -26V-44M0 26V44" stroke="{R}" stroke-width="4"/>',
+               'ethylbenzeen': f'<path d="M0 -26V-42L16 -52" stroke="{R}" stroke-width="4" fill="none"/>'}[k]
+        return f'<svg viewBox="-56 -56 112 112" aria-hidden="true">{benzene(0, 0, 26)}{sub}</svg>'
+    if k == 'formaldehyde':
+        return f'<svg viewBox="-60 -64 120 110" aria-hidden="true">{formaldehyde(0, 0)}</svg>'
+    if k == 'ammoniak':
+        return (f'<svg viewBox="-56 -56 112 112" aria-hidden="true"><text x="-12" y="4" class="mol">N</text>'
+                f'<path d="M-14 6l-20 18M14 6l20 18M0 -16V-32" stroke="{R}" stroke-width="4"/><text x="-48" y="42" class="mol">H</text><text x="30" y="42" class="mol">H</text><text x="-8" y="-36" class="mol">H</text></svg>')
+    return f'<svg viewBox="-56 -56 112 112" aria-hidden="true"><text x="0" y="8" text-anchor="middle" class="mol" style="font-size:26px">Cl</text><path d="M-30 -30l60 60M30 -30l-60 60" stroke="{R}" stroke-width="3" opacity=".35"/></svg>'
+
+def _air_scene(p):
+    a = p.get('air')
+    if not a:
+        return f'''<span class="tag a">Luchtfilter</span>
+<svg class="art" viewBox="0 0 300 240" aria-hidden="true" style="width:56cqw"><g class="a d1"><circle cx="130" cy="104" r="62" fill="#FFFDF6" stroke="{INK}" stroke-width="10"/><path d="M174 150l58 58" stroke="{INK}" stroke-width="18" stroke-linecap="round"/><text x="130" y="128" text-anchor="middle" style="font:800 70px var(--display)" fill="{INK}">?</text></g></svg>
+<div class="col"><h2 class="a d2" style="font-size:11cqw">Niet onderzocht</h2><p class="note a d4">geen labotest gevonden voor deze plant</p><div class="need a d5">Verluchten doet het meeste werk</div></div>'''
+    keys, src = a
+    n = len(keys)
+    fs = 5.8 if n > 4 else 7.4
+    rows = ''.join(f'<div class="mrow a d{min(1+i,6)}">{_mol_icon(k)}<b style="font-size:{fs}cqw">{MOLS[k][0]}</b><span>{MOLS[k][1]}</span></div>' for i, k in enumerate(keys))
+    return f'''<span class="tag a">Luchtfilter</span>
+<div class="col" style="gap:{2 if n > 4 else 3}cqw"><h2 class="a" style="font-size:9cqw">Haalt in de test uit de lucht</h2>
+<div class="mlist" style="--rh:{11 if n > 4 else 14}cqw">{rows}</div>
+<div class="need a d6" style="font-size:5.4cqw">gemeten in een afgesloten testkast<small>in huis doet verluchten veel meer</small></div>
+<p class="src a d6">{src}</p></div>'''
+
 def build_new(p):
     leaf = p['propleaf']
     scenes = [dict(dur=5600, bg='#2E9E4F', dark=True, html=f'''<span class="tag a">Plantenfiche</span>
@@ -372,6 +406,7 @@ def build_new(p):
         scenes.append(dict(dur=6200, bg='#E6F6E3', html=f'''<span class="tag a">Vermeerderen</span>
 <svg class="art" viewBox="0 0 300 240" aria-hidden="true">{_prop(kind, leaf)}</svg>
 <div class="col"><h2 class="a d3" style="font-size:11cqw">{title}</h2><p class="note a d4">{note}</p></div>'''))
+    scenes.append(dict(dur=8400 if p.get('air') else 5400, bg='#FFFDF6', html=_air_scene(p)))
     if p.get('tox'):
         scenes.append(dict(dur=5400, bg='#FFFDF6', html=_tox_scene(*p['tox'])))
     scenes.append(dict(dur=6500, bg=INK, dark=True, html=f'''{recap(p['recap'])}
@@ -385,7 +420,7 @@ def _pl(fill, L=40, W=14):
 Y, B, G, P, R, O = 'var(--sun)', '#AFC7F5', 'var(--leaf-lt)', '#CDB4F5', '#F59AA5', '#FFE24A'
 
 NEW = [
-  dict(slug='koffieplant', name='Koffieplant', common='de koffieplant', sci='Coffea arabica', art=koffie_art, propleaf=_pl('#2F8A4A'),
+  dict(slug='koffieplant', air=None, name='Koffieplant', common='de koffieplant', sci='Coffea arabica', art=koffie_art, propleaf=_pl('#2F8A4A'),
        light=('indirect', '', 'veel licht, geen felle middagzon'),
        water=('Licht vochtig', 'nooit laten uitdrogen', 'in de winter iets minder', None),
        tips=[('Lucht', 'nevel', 'Vochtige lucht', 'anders krijgt ze bruine puntjes'), ('Plaats', 'tocht', 'Warm en uit de tocht', 'liefst boven 15 °C'),
@@ -393,7 +428,7 @@ NEW = [
        tox=('Niet laten opeten', 'blad en bessen bevatten cafeïne'),
        recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'licht vochtig', B), ('Lucht', 'vochtig houden', '#8FD3D5'), ('Plaats', 'warm, geen tocht', G), ('Bloei', 'na een paar jaar', P), ('Kat', 'blad niet laten opeten', R)],
        spot=(2800, 470, 0.5), tagtxt='veel licht, geen felle zon', zone='fel'),
-  dict(slug='geldboom', name='Geldboom', common='de geldboom (jadeplant)', sci='Crassula ovata', art=geldboom_art, propleaf=_pl('#5E9E6A', 26, 14),
+  dict(slug='geldboom', air=(['tolueen', 'xyleen', 'ethylbenzeen', 'benzeen'], 'RSC Advances, 2023'), name='Geldboom', common='de geldboom (jadeplant)', sci='Crassula ovata', art=geldboom_art, propleaf=_pl('#5E9E6A', 26, 14),
        light=('zon', 'Veel licht', 'een beetje zon mag'),
        water=('Weinig', 'laat de grond uitdrogen', 'in de winter ongeveer 1x per maand', 'maand'),
        tips=[('Winter', 'winter', 'Koel en droog in de winter', 'zo kan ze later bloeien')],
@@ -401,7 +436,7 @@ NEW = [
        tox=('Giftig voor katten en honden', ''),
        recap=[('Licht', 'veel, wat zon', Y), ('Water', 'weinig, laten uitdrogen', B), ('Winter', 'koel en droog', '#8FD3D5'), ('Stekken', 'blad of takje', P), ('Kat', 'giftig', R), ('Type', 'vetplant', G)],
        spot=(1820, 556, 0.48), tagtxt='veel licht, wat zon', zone='zon'),
-  dict(slug='watercastanje', name='Watercastanje', common='de watercastanje (ook geldboom)', sci='Pachira aquatica', art=watercastanje_art, propleaf=_pl('#5DBB72'), h2size=11,
+  dict(slug='watercastanje', air=(['formaldehyde'], 'Al Qassimi & Jung, 2022'), name='Watercastanje', common='de watercastanje (ook geldboom)', sci='Pachira aquatica', art=watercastanje_art, propleaf=_pl('#5DBB72'), h2size=11,
        light=('indirect', '', 'veel licht, geen felle middagzon'),
        water=('Matig', 'als de bovenlaag droog is', 'nooit water laten staan', None),
        tips=[('Plaats', 'tocht', 'Geen tocht', 'en niet tegen de verwarming'), ('Groei', 'draai', 'Draai de pot af en toe', 'dan groeit ze recht')],
@@ -409,7 +444,7 @@ NEW = [
        tox=('Niet giftig', 'veilig voor de kat'),
        recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'matig, nooit natte voeten', B), ('Plaats', 'geen tocht', G), ('Groei', 'pot af en toe draaien', '#8FD3D5'), ('Stekken', 'kopstek in water', P), ('Kat', 'niet giftig', O)],
        spot=(2660, 690, 0.84), tagtxt='veel licht, geen felle zon', zone='fel'),
-  dict(slug='paradijsvogelplant', name='Paradijsvogelplant', common='de paradijsvogelplant', sci='Strelitzia', art=paradijsvogel_art, propleaf=_pl('#3E9E57', 50, 18), h2size=13,
+  dict(slug='paradijsvogelplant', air=None, name='Paradijsvogelplant', common='de paradijsvogelplant', sci='Strelitzia', art=paradijsvogel_art, propleaf=_pl('#3E9E57', 50, 18), h2size=13,
        light=('zon', 'Zoveel licht als kan', 'zon mag, ook binnen'),
        water=('Regelmatig', 'als de bovenste cm droog is', 'in de winter minder', None),
        tips=[('Blad', 'scheur', 'Gescheurd blad is normaal', 'zo vangt ze minder wind'), ('Blad', 'stof', 'Afstoffen', 'grote bladeren vangen veel stof')],
@@ -417,7 +452,7 @@ NEW = [
        tox=('Licht giftig voor huisdieren', 'vooral zaden en bloemen'),
        recap=[('Licht', 'zoveel als kan', Y), ('Water', 'als de bovenste cm droog is', B), ('Blad', 'scheuren mag', G), ('Verzorging', 'afstoffen', P), ('Vermeerderen', 'scheuren', '#8FD3D5'), ('Kat', 'licht giftig', R)],
        spot=(2160, 690, 1.0), tagtxt='zoveel licht als kan', zone='zon'),
-  dict(slug='vredeslelie', name='Vredeslelie', common='de vredeslelie', sci='Spathiphyllum', art=vredeslelie_art, propleaf=_pl('#2F8A4A', 46, 12), h2size=12,
+  dict(slug='vredeslelie', air=(['benzeen', 'formaldehyde', 'tce', 'xyleen', 'tolueen', 'ammoniak'], 'NASA 1989, Wolverton 1993'), name='Vredeslelie', common='de vredeslelie', sci='Spathiphyllum', art=vredeslelie_art, propleaf=_pl('#2F8A4A', 46, 12), h2size=12,
        light=('half', 'Halfschaduw', 'geen directe zon'),
        water=('Vochtig', 'hangt ze? dan heeft ze dorst', 'na water geven veert ze terug', None),
        tips=[('Bloei', 'bloem', 'Witte bloemen', 'knip uitgebloeide stelen weg'), ('Lucht', 'nevel', 'Houdt van vochtige lucht', 'anders bruine puntjes')],
@@ -425,7 +460,7 @@ NEW = [
        tox=('Giftig voor huisdieren', 'irriteert mond en keel'),
        recap=[('Licht', 'halfschaduw', Y), ('Water', 'vochtig, ze toont dorst', B), ('Bloei', 'witte bloemen', 'var(--paper)'), ('Lucht', 'vochtig', '#8FD3D5'), ('Vermeerderen', 'scheuren', P), ('Kat', 'giftig', R)],
        spot=(3090, 690, 0.64), tagtxt='halfschaduw', zone='schaduw'),
-  dict(slug='pothos', name='Pothos', common='de pothos (drakenklimop)', sci='Epipremnum aureum', art=pothos_art, propleaf=lambda x, y, s=1: _heart(x, y - 34 * s, 0, 1.3 * s), h2size=11,
+  dict(slug='pothos', air=(['benzeen', 'formaldehyde'], 'NASA, Wolverton'), name='Pothos', common='de pothos (drakenklimop)', sci='Epipremnum aureum', art=pothos_art, propleaf=lambda x, y, s=1: _heart(x, y - 34 * s, 0, 1.3 * s), h2size=11,
        light=('veel', '', 'hoe bonter, hoe meer licht ze wil'),
        water=('Als de bovenlaag droog is', 'liever te droog dan te nat', '', None),
        tips=[('Snoeien', 'top', 'Lange ranken inkorten', 'dan wordt ze voller')],
@@ -433,7 +468,7 @@ NEW = [
        tox=('Giftig voor huisdieren', 'irriteert mond en keel'),
        recap=[('Licht', 'veel, indirect', Y), ('Water', 'liever te droog', B), ('Snoeien', 'ranken inkorten', G), ('Stekken', 'rank in water', P), ('Kat', 'giftig', R), ('Vorm', 'hangplant', '#8FD3D5')],
        spot=(2580, 300, 0.56), tagtxt='veel indirect licht', zone='fel', hang=True),
-  dict(slug='siernetel', name='Siernetel', common='de siernetel (buntblad)', sci='Coleus scutellarioides', art=siernetel_art, propleaf=lambda x, y, s=1: _coleus(x, y, 0, 46 * s, 20 * s), h2size=10.5,
+  dict(slug='siernetel', air=None, name='Siernetel', common='de siernetel (buntblad)', sci='Coleus scutellarioides', art=siernetel_art, propleaf=lambda x, y, s=1: _coleus(x, y, 0, 46 * s, 20 * s), h2size=10.5,
        light=('zon', 'Veel licht', 'wat zon geeft mooie kleuren'),
        water=('Vochtig', 'nooit laten uitdrogen', 'ze laat snel hangen bij dorst', None),
        tips=[('Snoeien', 'top', 'Toppen', 'en bloemaren wegknippen'), ('Winter', 'warm', 'Lastig in de winter', 'warm en licht houden')],
@@ -441,7 +476,7 @@ NEW = [
        tox=('Giftig voor katten en honden', ''),
        recap=[('Licht', 'veel, wat zon', Y), ('Water', 'vochtig houden', B), ('Snoeien', 'toppen', G), ('Winter', 'warm en licht', '#8FD3D5'), ('Stekken', 'topje in water', P), ('Kat', 'giftig', R)],
        spot=(1680, 556, 0.5), tagtxt='veel licht, wat zon', zone='zon'),
-  dict(slug='zz-plant', name='ZZ-plant', common='de ZZ-plant', sci='Zamioculcas zamiifolia', art=zz_art, propleaf=_pl('#2C7A45', 30, 11), h2size=10,
+  dict(slug='zz-plant', air=(['benzeen', 'tolueen', 'ethylbenzeen', 'xyleen'], 'Sriprapat & Thiravetyan, 2013'), name='ZZ-plant', common='de ZZ-plant', sci='Zamioculcas zamiifolia', art=zz_art, propleaf=_pl('#2C7A45', 30, 11), h2size=10,
        light=('half', 'Weinig tot veel', 'maar geen felle zon'),
        water=('Zeer weinig', 'laat volledig uitdrogen', 'haar knollen slaan water op', None),
        tips=[('Blad', 'stof', 'Afstoffen', 'dan blijft het blad glanzen'), ('Groei', 'geduld', 'Groeit traag', 'dat is normaal')],
@@ -449,14 +484,14 @@ NEW = [
        tox=('Giftig voor huisdieren', 'irriteert mond en keel'),
        recap=[('Licht', 'weinig tot veel', Y), ('Water', 'zeer weinig', B), ('Blad', 'afstoffen', G), ('Groei', 'traag', '#8FD3D5'), ('Stekken', 'blaadje, met geduld', P), ('Kat', 'giftig', R)],
        spot=(3180, 690, 0.48), tagtxt='weinig tot veel licht', zone='schaduw'),
-  dict(slug='clusia', name='Clusia', common='de clusia', sci='Clusia rosea', art=clusia_art, propleaf=lambda x, y, s=1: _leaf(x, y, 0, 46 * s, 24 * s, '#4E8F5A'),
+  dict(slug='clusia', air=None, name='Clusia', common='de clusia', sci='Clusia rosea', art=clusia_art, propleaf=lambda x, y, s=1: _leaf(x, y, 0, 46 * s, 24 * s, '#4E8F5A'),
        light=('veel', '', 'een beetje ochtendzon mag'),
        water=('Matig', 'als de bovenlaag droog is', 'ze vergeeft het als je eens vergeet', None),
        tips=[('Blad', 'stof', 'Afstoffen', 'het dikke blad vangt stof'), ('Plaats', 'tocht', 'Warm en uit de tocht', '')],
        prop=('grond', 'Stekken', 'een kopstek in vochtige grond'),
        recap=[('Licht', 'veel, wat ochtendzon', Y), ('Water', 'als de bovenlaag droog is', B), ('Blad', 'afstoffen', G), ('Plaats', 'warm, geen tocht', '#8FD3D5'), ('Stekken', 'kopstek', P), ('Blad', 'dik en leerachtig', O)],
        spot=(2930, 470, 0.48), tagtxt='veel licht, wat ochtendzon', zone='fel'),
-  dict(slug='aloe-vera', name='Aloë vera', common='de aloë vera', sci='Aloe vera', art=aloe_art, propleaf=_pl('#7FAF86', 46, 12), h2size=14,
+  dict(slug='aloe-vera', air=(['formaldehyde'], 'Wolverton (NASA), 1993'), name='Aloë vera', common='de aloë vera', sci='Aloe vera', art=aloe_art, propleaf=_pl('#7FAF86', 46, 12), h2size=14,
        light=('zon', 'Volle zon', 'hoe meer licht, hoe compacter'),
        water=('Weinig', 'laat de grond uitdrogen', 'in de winter bijna niets', 'maand'),
        tips=[('Groei', 'draai', 'Draai de pot', 'anders groeit ze scheef naar het licht')],
@@ -464,14 +499,14 @@ NEW = [
        tox=('Giftig voor katten en honden', 'vooral de schil'),
        recap=[('Licht', 'volle zon', Y), ('Water', 'weinig, laten uitdrogen', B), ('Winter', 'bijna geen water', '#8FD3D5'), ('Groei', 'pot af en toe draaien', G), ('Vermeerderen', 'kindjes', P), ('Kat', 'giftig', R)],
        spot=(1540, 556, 0.48), tagtxt='volle zon', zone='zon'),
-  dict(slug='benjamin', name='Benjamin', common='de benjamin (treurvijg)', sci='Ficus benjamina', art=benjamin_art, propleaf=_pl('#4F9A5C', 26, 9),
+  dict(slug='benjamin', air=(['formaldehyde', 'tolueen', 'xyleen'], 'NASA 1989, Wolverton 1993'), name='Benjamin', common='de benjamin (treurvijg)', sci='Ficus benjamina', art=benjamin_art, propleaf=_pl('#4F9A5C', 26, 9),
        light=('veel', '', 'geen felle middagzon'),
        water=('Matig', 'als de bovenlaag droog is', 'niet laten staan in water', None),
        tips=[('Plaats', 'verplaats', 'Niet verplaatsen', 'anders laat ze blad vallen'), ('Plaats', 'tocht', 'Geen tocht', 'ook niet bij de verwarming')],
        tox=('Giftig voor huisdieren', 'het melksap irriteert'),
        recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'als de bovenlaag droog is', B), ('Plaats', 'niet verplaatsen', G), ('Tocht', 'liever niet', '#8FD3D5'), ('Familie', 'een ficus', P), ('Kat', 'giftig', R)],
        spot=(2500, 690, 0.9), tagtxt='veel licht, geen tocht', zone='fel'),
-  dict(slug='kokospalm', name='Kokospalm', common='de kokospalm', sci='Cocos nucifera', art=kokos_art, propleaf=_pl('#5FB070'),
+  dict(slug='kokospalm', air=None, name='Kokospalm', common='de kokospalm', sci='Cocos nucifera', art=kokos_art, propleaf=_pl('#5FB070'),
        light=('zon', 'Zoveel licht als kan', 'zon mag'),
        water=('Licht vochtig', 'nooit uitdrogen, nooit drijven', '', None),
        tips=[('Lucht', 'warm', 'Warm en vochtig', 'minstens 18 °C, nevelen helpt'), ('Planten', 'noot', 'Laat de noot boven de grond', ''),
@@ -479,7 +514,7 @@ NEW = [
        tox=('Niet giftig', 'veilig voor de kat'),
        recap=[('Licht', 'zoveel als kan', Y), ('Water', 'licht vochtig', B), ('Lucht', 'warm en vochtig', '#8FD3D5'), ('Noot', 'boven de grond', '#E8C9A0'), ('Binnen', 'moeilijk', P), ('Kat', 'niet giftig', O)],
        spot=(1985, 690, 0.86), tagtxt='zoveel licht als kan', zone='zon'),
-  dict(slug='vioolbladplant', name='Vioolbladplant', common='de vioolbladplant', sci='Ficus lyrata', art=viool_art, propleaf=_pl('#3E8F4F'), h2size=13,
+  dict(slug='vioolbladplant', air=None, name='Vioolbladplant', common='de vioolbladplant', sci='Ficus lyrata', art=viool_art, propleaf=_pl('#3E8F4F'), h2size=13,
        light=('veel', '', 'een beetje ochtendzon mag'),
        water=('Matig', 'als de bovenste 3 cm droog zijn', '', None),
        tips=[('Plaats', 'verplaats', 'Niet verplaatsen', 'ze houdt van vastigheid'), ('Plaats', 'verwarming', 'Niet bij de verwarming', 'en geen tocht'),
@@ -487,7 +522,7 @@ NEW = [
        tox=('Giftig voor huisdieren', 'het melksap irriteert'),
        recap=[('Licht', 'veel, wat ochtendzon', Y), ('Water', 'bovenste 3 cm droog', B), ('Plaats', 'niet verplaatsen', G), ('Warmte', 'niet bij de verwarming', '#8FD3D5'), ('Blad', 'afstoffen', P), ('Kat', 'giftig', R)],
        spot=(2340, 690, 0.9), tagtxt='veel licht, vaste plek', zone='fel'),
-  dict(slug='bananenplant', name='Bananenplant', common='de bananenplant', sci='Musa', art=banaan_art, propleaf=_pl('#7CC46A', 44, 16), h2size=15,
+  dict(slug='bananenplant', air=(['formaldehyde'], 'Wolverton (NASA)'), name='Bananenplant', common='de bananenplant', sci='Musa', art=banaan_art, propleaf=_pl('#7CC46A', 44, 16), h2size=15,
        light=('zon', 'Zoveel licht als kan', 'zon mag'),
        water=('Veel in de zomer', 'grond vochtig houden', 'in de winter veel minder', None),
        tips=[('Winter', 'winter', 'Blad sterft soms af', 'de stam leeft door, nieuw blad volgt'), ('Voeding', 'voeding', 'Veel voeding', 'elke week in de zomer')],
@@ -501,14 +536,14 @@ for _p in NEW:
     build_new(_p)
 
 # ---------- de living loopt verder: groot raam en een rustige hoek ----------
-ROOM_W = 3240
+ROOM_W = 3460
 
 def serre_svg():
     I = INK
     WALL, OAK, OAKLINE = '#F6EFE2', '#EBCB9C', '#D2A774'
     gx0, gx1, y0, y1 = 1330, 2960, 92, 500
     CUR = 2250
-    boards = ''.join(f'<path d="M{x} 560L{x + (x - 2200) * 0.12:.0f} 700" stroke="{OAKLINE}" stroke-width="3"/>' for x in range(1200, 3300, 110))
+    boards = ''.join(f'<path d="M{x} 560L{x + (x - 2200) * 0.12:.0f} 700" stroke="{OAKLINE}" stroke-width="3"/>' for x in range(1200, 3520, 110))
     panes = [gx0, 1590, 1850, 2110, 2380, 2650, gx1]
     mull = ''.join(f'<path d="M{x} {y0}V{y1}" stroke="{I}" stroke-width="7"/>' for x in panes[1:-1]) + f'<path d="M{gx0} 176H{gx1}" stroke="{I}" stroke-width="7"/>'
     roofs = ''
@@ -554,4 +589,24 @@ def serre_svg():
 {tag(1350, 160, 'volle zon', '#9A7400')}
 {tag(2640, 290, 'fel, geen felle zon', I)}
 {tag(3020, 190, 'halfschaduw', I)}
+{kattenbak_achter()}
 '''
+
+# ---------- kattenbak, helemaal achteraan ----------
+KB = 3350
+def kattenbak_achter():
+    I = INK
+    paws = ''.join(f'<g transform="translate({x} {y}) rotate(-80)" fill="{I}" opacity=".18"><ellipse rx="6" ry="5"/><circle cx="-7" cy="-7" r="2.4"/><circle cx="0" cy="-10" r="2.4"/><circle cx="7" cy="-7" r="2.4"/></g>' for x, y in [(3200, 652), (3236, 640), (3272, 656)])
+    return (f'<rect x="{KB-96}" y="628" width="200" height="40" rx="12" fill="#9FC7B4" opacity=".55"/>{paws}'
+            f'<path d="M{KB-70} 572H{KB+70}L{KB+64} 590H{KB-64}Z" fill="#7FA8C9" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<ellipse cx="{KB}" cy="592" rx="64" ry="9" fill="#E8D9B8" stroke="{I}" stroke-width="3"/>'
+            f'<g transform="translate({KB+86} 560) rotate(18)"><rect x="-10" y="-46" width="20" height="40" rx="4" fill="#F5C400" stroke="{I}" stroke-width="4"/><path d="M-16 -6h32l-4 34h-24Z" fill="#F5C400" stroke="{I}" stroke-width="4" stroke-linejoin="round"/><path d="M-8 2v18M0 2v18M8 2v18" stroke="{I}" stroke-width="2.5"/></g>')
+
+def kattenbak_voor():
+    I = INK
+    sand = ''.join(f'<path d="M{KB+dx} 598l{2*sg} -4l{2*sg} 4Z" fill="#D8C79F" stroke="{I}" stroke-width="1.5" style="--dx:{sg*(16+k*9)}px"/>'
+                   for k, (dx, sg) in enumerate([(-30, -1), (-16, -1), (-4, -1), (10, 1), (24, 1), (36, 1)]))
+    stink = ''.join(f'<path d="M{KB-24+k*22} 520q-8-10 0-20t0-20" stroke="#8BAA4E" stroke-width="5" fill="none" stroke-linecap="round"/>' for k in range(3))
+    return (f'<g class="kbak" aria-hidden="true"><g class="sand">{sand}</g><g class="stink">{stink}</g>'
+            f'<path d="M{KB-74} 596H{KB+74}L{KB+66} 634H{KB-66}Z" fill="#9CC0DD" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M{KB-60} 610H{KB+60}" stroke="#FFFDF6" stroke-width="4" opacity=".6" stroke-linecap="round"/></g>')
