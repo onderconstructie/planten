@@ -191,7 +191,7 @@ button,.home,.chip,.how-btn .pen{transition:transform .35s cubic-bezier(.2,.8,.2
 </style>
 </head>
 <body>
-<a class="home" href="../"><span aria-hidden="true" style="font-size:24px;line-height:1">&larr;</span><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M6 22V11a10 10 0 0 1 20 0v11Z" fill="#E9A27F"/><rect x="6.5" y="7" width="19" height="9" rx="4.5" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><rect x="2.5" y="13" width="27" height="8.5" rx="4.2" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><circle cx="11" cy="11.6" r="2.6" fill="#9BB9EE" stroke="#141414" stroke-width="1.4"/><path d="M7 21.5l-.7 3M25 21.5l.7 3" stroke="#8C5A3A" stroke-width="2" stroke-linecap="round"/></svg>Terug naar de kamer</a>
+<a class="home" href="../#alocasia"><span aria-hidden="true" style="font-size:24px;line-height:1">&larr;</span><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M6 22V11a10 10 0 0 1 20 0v11Z" fill="#E9A27F"/><rect x="6.5" y="7" width="19" height="9" rx="4.5" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><rect x="2.5" y="13" width="27" height="8.5" rx="4.2" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><circle cx="11" cy="11.6" r="2.6" fill="#9BB9EE" stroke="#141414" stroke-width="1.4"/><path d="M7 21.5l-.7 3M25 21.5l.7 3" stroke="#8C5A3A" stroke-width="2" stroke-linecap="round"/></svg>Terug naar de kamer</a>
 <div class="stage" id="stage" aria-live="polite" data-nav="{&quot;prev&quot;: &quot;../bananenplant/&quot;, &quot;next&quot;: &quot;../pijlpuntplant/&quot;}">
 <div class="bars" id="bars"></div>
 <section class="scene dk" data-dur="5600" style="background:#2E9E4F"><span class="tag a">Plantenfiche</span>
@@ -313,6 +313,7 @@ button,.home,.chip,.how-btn .pen{transition:transform .35s cubic-bezier(.2,.8,.2
   const on=scenes.findIndex(s=>s.classList.contains('on')); mark(on<0?0:on);
 })();
 </script>
+<script>try{sessionStorage.setItem('snapLaatste','alocasia')}catch(e){}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('../sw.js').catch(()=>{})}</script>
 </body>
 </html>

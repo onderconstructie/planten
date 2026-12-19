@@ -207,6 +207,7 @@ def page(slug, title, desc, scenes, extra_css=''):
 <script id="layout-js">{LAYOUT_JS}</script>
 """
     if not ARTIFACT:
+        main += f"<script>try{{sessionStorage.setItem('snapLaatste','{slug}')}}catch(e){{}}</script>\n"
         main += "<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('../sw.js').catch(()=>{})}</script>\n"
     if ARTIFACT:
         html = core + main
@@ -226,7 +227,7 @@ def page(slug, title, desc, scenes, extra_css=''):
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
 {core}</head>
 <body>
-<a class="home" href="../"><span aria-hidden="true" style="font-size:24px;line-height:1">&larr;</span><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M6 22V11a10 10 0 0 1 20 0v11Z" fill="#E9A27F"/><rect x="6.5" y="7" width="19" height="9" rx="4.5" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><rect x="2.5" y="13" width="27" height="8.5" rx="4.2" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><circle cx="11" cy="11.6" r="2.6" fill="#9BB9EE" stroke="#141414" stroke-width="1.4"/><path d="M7 21.5l-.7 3M25 21.5l.7 3" stroke="#8C5A3A" stroke-width="2" stroke-linecap="round"/></svg>Terug naar de kamer</a>
+<a class="home" href="../#{slug}"><span aria-hidden="true" style="font-size:24px;line-height:1">&larr;</span><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M6 22V11a10 10 0 0 1 20 0v11Z" fill="#E9A27F"/><rect x="6.5" y="7" width="19" height="9" rx="4.5" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><rect x="2.5" y="13" width="27" height="8.5" rx="4.2" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><circle cx="11" cy="11.6" r="2.6" fill="#9BB9EE" stroke="#141414" stroke-width="1.4"/><path d="M7 21.5l-.7 3M25 21.5l.7 3" stroke="#8C5A3A" stroke-width="2" stroke-linecap="round"/></svg>Terug naar de kamer</a>
 {main}</body>
 </html>
 """
@@ -609,7 +610,8 @@ def room_svg(links):
         cls = 'pl ghost' if ghost else 'pl'
         label = f'{plain}: {pl["tagtxt"]}' + ('. Kan ook hier staan' if ghost else '') + '. Bekijk de reel.'
         tip = f'{plain}' + (' (kan ook hier)' if ghost else '')
-        return (f'<a class="{cls}" href="{href}" aria-label="{label}"><title>{tip}</title>{h}'
+        ds = '' if ghost else f' data-slug="{pl["slug"]}"'
+        return (f'<a class="{cls}" href="{href}"{ds} aria-label="{label}"><title>{tip}</title>{h}'
                 f'<rect class="hit" x="{x-125*s:.0f}" y="{y-335*s:.0f}" width="{250*s:.0f}" height="{335*s:.0f}"/>'
                 f'<g class="lift"><g class="enter" style="--d:{min(len(_order)*0.07,1.2):.2f}s"><g class="sway" style="--t:{5.2+len(_order)%3*0.9:.1f}s"><g transform="translate({x-150*s:.1f} {y-325*s:.1f}) scale({s})">{pl["art"]()}</g></g></g></g></a>' + ('' if _order.append(1) else ''))
     _order = []
@@ -646,6 +648,9 @@ svg.room{display:block;height:clamp(380px,68vh,600px);width:auto;max-width:none}
 .mini.moved .hand{opacity:0;transition:opacity .4s;animation:none}
 @keyframes nudge{0%,100%{transform:translateX(-12px) rotate(-8deg)}50%{transform:translateX(12px) rotate(8deg)}}
 .mini.off{display:none}
+svg.room a.arrived .lift{animation:arrive .9s cubic-bezier(.3,1.6,.5,1) .7s 2}@keyframes arrive{0%,100%{transform:none}40%{transform:translateY(-18px)}}
+svg.room .arrive-ring{fill:none;stroke:#5B2A9E;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:ring 1.3s ease-out .5s 2 both;pointer-events:none}@keyframes ring{0%{opacity:0;transform:scale(.6)}25%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){svg.room a.arrived .lift{animation:none}svg.room .arrive-ring{animation:none;opacity:1}}
 svg.room .free{cursor:pointer;outline:none}svg.room .free:hover path,svg.room .free:focus-visible path{stroke:#5B2A9E;stroke-width:6}svg.room .freetip{transition:opacity .25s}svg.room .freetip.on{opacity:1;visibility:visible}svg.room .freetip .fl:hover rect{fill:#1E7A3C}svg.room .freetip .fl:focus-visible rect{stroke:#5B2A9E;stroke-width:6}
 svg.room .lbl{font:700 34px var(--hand)}
 svg.room .gust{stroke-dasharray:120;stroke-dashoffset:120;animation:gust 1.6s ease-out infinite}
@@ -782,7 +787,23 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
   const over=w.scrollWidth>w.clientWidth+2;mini.classList.toggle('off',!over);if(!over)return;
   const mw=mini.clientWidth;vp.style.width=(w.clientWidth/w.scrollWidth*mw)+'px';vp.style.left=(w.scrollLeft/w.scrollWidth*mw)+'px';
  }
- try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/3720*w.scrollWidth-w.clientWidth/2); }catch(e){}
+ let last=null;
+ try{last=decodeURIComponent(location.hash.slice(1))||sessionStorage.getItem('snapLaatste')}catch(e){}
+ const target=last&&document.querySelector('svg.room a[data-slug="'+CSS.escape(last)+'"]');
+ try{
+  if(target){
+   const hb=target.querySelector('.hit').getBBox();const cx=hb.x+hb.width/2;
+   if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,cx/3720*w.scrollWidth-w.clientWidth/2);
+   const r=w.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)w.scrollIntoView({block:'center'});
+   const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+   ring.setAttribute('cx',cx);ring.setAttribute('cy',hb.y+hb.height-4);ring.setAttribute('rx',Math.max(60,hb.width*.42));ring.setAttribute('ry',Math.max(16,hb.width*.1));
+   ring.setAttribute('class','arrive-ring');target.insertBefore(ring,target.querySelector('.lift'));
+   const en=target.querySelector('.enter');if(en)en.style.setProperty('--d','0s');
+   target.classList.add('arrived');
+   setTimeout(()=>{target.classList.remove('arrived');ring.remove()},3400);
+  } else if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/3720*w.scrollWidth-w.clientWidth/2);
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ }catch(e){}
  start=w.scrollLeft;sync();
  w.addEventListener('scroll',()=>{sync();if(Math.abs(w.scrollLeft-start)>20)mini.classList.add('moved')},{passive:true});
  window.addEventListener('resize',sync);
