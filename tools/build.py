@@ -5,7 +5,7 @@ import sys, os, math
 
 OUT = sys.argv[1]
 ARTIFACT = '--artifact' in sys.argv
-ORDER = ['rubberboom', 'pannenkoekenplant', 'vrouwentong', 'graslelie']  # volgorde voor swipen tussen planten; nieuwe plant hier toevoegen
+ORDER = ['rubberboom', 'pannenkoekenplant', 'vrouwentong', 'graslelie', 'koffieplant', 'geldboom', 'watercastanje', 'paradijsvogelplant', 'vredeslelie', 'pothos', 'siernetel', 'zz-plant', 'clusia', 'aloe-vera', 'benjamin', 'kokospalm', 'vioolbladplant', 'bananenplant']  # volgorde voor swipen tussen planten; nieuwe plant hier toevoegen
 import json
 INK = '#141414'
 
@@ -454,6 +454,7 @@ def build_chloro():
          'Geanimeerde explainer over de graslelie of spinnenplant (Chlorophytum comosum), gemaakt op basis van een handgetekende plantenfiche.', scenes)
 
 build_pilea(); build_sans(); build_chloro()
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newplants.py')).read())
 # ---------- OVERZICHT ----------
 
 FI_LEAF = f'<g id="fl"><path d="M0 0C-38-18-40-70 0-100C40-70 38-18 0 0Z" fill="#8ED19B" stroke="{INK}" stroke-width="4"/><path d="M0-4V-92" stroke="#2E9E4F" stroke-width="3.5"/></g>'
@@ -482,6 +483,10 @@ PLANTS = [
        licht_txt='veel of weinig', water_txt='ruim', lucht=True, toxic=False,
        spot=(955, 262, .5), tagtxt='veel of weinig licht', hang=True, ghosts=[(1122, 236, .4, True)]),
 ]
+for _p in NEW:
+    PLANTS.append(dict(slug=_p['slug'], name=_p['name'], sci=_p['sci'], tint='#DDEFD8', art=_p['art'], vb='0 0 300 335',
+                       licht_txt=_p['tagtxt'], water_txt='', lucht=False, toxic=bool(_p.get('tox')) and not _p['tox'][0].startswith('Niet'),
+                       spot=_p['spot'], tagtxt=_p['tagtxt'], ghosts=_p.get('ghosts', []), hang=_p.get('hang', False)))
 
 ICON = {
   'licht': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#F5C400" stroke="#141414" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="#141414" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -574,9 +579,9 @@ def room_svg(links):
 <circle r="15" fill="var(--cat)" stroke="{I}" stroke-width="4"/><path d="M-8 0q3 3 6 0M2 0q3 3 6 0" stroke="{I}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
 <text class="zzz" x="-30" y="-44" style="font:700 26px var(--hand)" fill="{I}">z z</text></g>
 </g>
-<rect class="nightveil" width="1200" height="700" fill="#1F2A4D" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
+{serre_svg()}<rect class="nightveil" width="{ROOM_W}" height="700" fill="#1F2A4D" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
 <!-- labels -->
-<text x="1050" y="46" class="lbl" fill="{I}" opacity=".7" style="font-size:28px">donkere hoek</text>
+<text x="1032" y="46" class="lbl" fill="{I}" opacity=".7" style="font-size:28px">donkere hoek</text>
 <text x="548" y="606" class="lbl" fill="#9A7400">licht</text>
 <!-- vrij plekje op de vensterbank -->
 <g class="free"><path d="M352 404h44l-6 -30h-32Z" fill="none" stroke="{I}" stroke-width="4" stroke-dasharray="6 6" stroke-linejoin="round"/>
@@ -591,7 +596,7 @@ def room_svg(links):
         tip = f'{plain}' + (' (kan ook hier)' if ghost else '')
         return (f'<a class="{cls}" href="{href}" aria-label="{label}"><title>{tip}</title>{h}'
                 f'<rect class="hit" x="{x-125*s:.0f}" y="{y-335*s:.0f}" width="{250*s:.0f}" height="{335*s:.0f}"/>'
-                f'<g class="lift"><g class="enter" style="--d:{len(_order)*0.12:.2f}s"><g class="sway" style="--t:{5.2+len(_order)%3*0.9:.1f}s"><g transform="translate({x-150*s:.1f} {y-325*s:.1f}) scale({s})">{pl["art"]()}</g></g></g></g></a>' + ('' if _order.append(1) else ''))
+                f'<g class="lift"><g class="enter" style="--d:{min(len(_order)*0.07,1.2):.2f}s"><g class="sway" style="--t:{5.2+len(_order)%3*0.9:.1f}s"><g transform="translate({x-150*s:.1f} {y-325*s:.1f}) scale({s})">{pl["art"]()}</g></g></g></g></a>' + ('' if _order.append(1) else ''))
     _order = []
     ghosts, plants = '', ''
     for pl in PLANTS:
@@ -602,7 +607,7 @@ def room_svg(links):
         for gx, gy, gs, gh in pl.get('ghosts', []):
             ghosts += one(pl, gx, gy, gs, gh, True, href, plain)
     plants = ghosts + plants
-    return f'<svg class="room" viewBox="0 0 1200 700" role="group" aria-label="Huiskamer met de planten op hun plek">{base}{plants}</svg>'
+    return f'<svg class="room" viewBox="0 0 {ROOM_W} 700" role="group" aria-label="Huiskamer en serre met de planten op hun plek">{base}{plants}</svg>'
 
 OV_CSS = r"""
 :root{--desk:#FFD60A;--ink:#141414;--paper:#FFFDF6;--leaf:#2E9E4F;--red:#D8263A;--purple:#5B2A9E;
@@ -614,7 +619,7 @@ h1{font:800 clamp(48px,11vw,104px)/.88 var(--display);letter-spacing:-.04em;marg
 .hand{font:700 clamp(26px,5.4vw,36px)/1 var(--hand);margin:8px 0 20px}
 .roomwrap{border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);overflow-x:auto;overflow-y:hidden;background:#F6EFE2;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 svg.room{display:block;height:clamp(380px,68vh,600px);width:auto;max-width:none}
-@media (min-width:900px){svg.room{width:100%;height:auto}}
+.rooms{display:flex;gap:10px;justify-content:center;margin:6px auto 2px}.rooms button{font:800 16px/1 var(--display);padding:9px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}.rooms button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.rooms button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.rooms button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .mini{position:relative;width:max-content;margin:14px auto 4px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#F6EFE2;cursor:pointer;touch-action:none}
 .mini .minisvg{display:block;height:72px;width:auto}
 .mini .minisvg .gust{animation:none;stroke-dashoffset:0}
@@ -736,12 +741,15 @@ OV_JS = r"""
 (function(){
  // start de kamer op gsm bij het raam, zodat je meteen planten ziet
  const w=document.querySelector('.roomwrap'),mini=document.getElementById('mini'),vp=document.getElementById('vp');
+ (()=>{const bs=[...document.querySelectorAll('.rooms button')];const k=()=>w.scrollWidth/3240;
+  bs.forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.x*k();w.scrollTo({left:x?Math.min(x,w.scrollWidth-w.clientWidth):0,behavior:'smooth'})}));
+  const upd=()=>{const mid=(w.scrollLeft+w.clientWidth/2)/k();bs.forEach(b=>b.setAttribute('aria-pressed',String((mid>=1236)===(+b.dataset.x>0))))};w.addEventListener('scroll',upd,{passive:true});upd();})();
  let start=0;
  function sync(){
   const over=w.scrollWidth>w.clientWidth+2;mini.classList.toggle('off',!over);if(!over)return;
   const mw=mini.clientWidth;vp.style.width=(w.clientWidth/w.scrollWidth*mw)+'px';vp.style.left=(w.scrollLeft/w.scrollWidth*mw)+'px';
  }
- try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=(w.scrollWidth-w.clientWidth)*0.28; }catch(e){}
+ try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/2960*w.scrollWidth-w.clientWidth/2); }catch(e){}
  start=w.scrollLeft;sync();
  w.addEventListener('scroll',()=>{sync();if(Math.abs(w.scrollLeft-start)>20)mini.classList.add('moved')},{passive:true});
  window.addEventListener('resize',sync);
@@ -773,7 +781,7 @@ OV_JS = r"""
  const room=document.querySelector('svg.room');if(!room)return;
  const $=c=>room.querySelector(c);
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const sun=$('.sun'),moon=$('.moon'),stars=$('.stars'),sky=$('.sky'),veil=$('.nightveil'),glow=$('.lampglow'),beamw=$('.beamwrap'),beam=$('.beam'),clouds=$('.clouds'),rain=$('.rain'),bus=$('.bus');
+ const all=c=>[...room.querySelectorAll(c)];const sun=$('.sun'),moon=$('.moon'),stars=all('.stars'),skies=all('.sky'),veil=$('.nightveil'),glows=all('.lampglow'),beamws=all('.beamwrap'),beam=$('.beam'),clouds=$('.clouds'),rains=all('.rain'),bus=$('.bus');
  let raining=Math.random()<.3;
  const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
  function sunTimes(d){
@@ -792,16 +800,16 @@ OV_JS = r"""
   const tc=Math.max(0,Math.min(1,t)),x=328+tc*244,y=372-Math.sin(Math.PI*tc)*236;
   sun.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   moon.setAttribute('transform','translate(380 150)');
-  sun.style.opacity=day?1:0;moon.style.opacity=day?0:1;stars.style.opacity=day?0:(raining?.15:1);
+  sun.style.opacity=day?1:0;moon.style.opacity=day?0:1;stars.forEach(s=>s.style.opacity=day?0:(raining?.15:1));
   let col=day?mix('#BFE3FF','#F6B48B',twilight):'#22305A';
   if(raining)col=mix(col,'#9AA3AD',day?.55:.3);
-  sky.setAttribute('fill',col);
+  skies.forEach(s=>s.setAttribute('fill',col));
   veil.style.opacity=day?(twilight*.12+(raining?.08:0)):.26;
-  glow.style.opacity=day?(twilight*.5):.9;
-  beamw.style.opacity=day?(raining?.45:1)*(1-twilight*.4):.25;
+  glows.forEach(g=>g.style.opacity=day?(twilight*.5):.9);
+  beamws.forEach(b=>b.style.opacity=day?(raining?.45:1)*(1-twilight*.4):.25);
   const shift=day?(.5-tc)*90:0;                                    // ochtend valt licht naar rechts, avond naar links
   beam.setAttribute('d',`M300 418H600L${(690+shift).toFixed(0)} 700H${(400+shift).toFixed(0)}Z`);
-  clouds.style.opacity=raining?1:0;rain.style.opacity=raining?1:0;
+  clouds.style.opacity=raining?1:0;rains.forEach(r=>r.style.opacity=raining?1:0);
  }
  tick();setInterval(tick,30000);
  // af en toe regen
@@ -866,7 +874,7 @@ ARTIFACT_LINKS = {'rubberboom':'https://claude.ai/artifact/Pe65DNa14PMjNJazRRsmV
 
 SIZES = ['big', 'tall', '', 'wide', '']
 
-HOW_HTML = '<section class="how" aria-label="Hoe dit gemaakt is"><button type="button" class="how-btn" id="how-btn" aria-expanded="false" aria-controls="how-panel"><span class="pen"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)"><rect x="5" y="12.5" width="18" height="7" fill="#FFD60A" stroke="#FFFDF6" stroke-width="2"/><path d="M23 12.5l6 3.5-6 3.5Z" fill="#F2D3A8" stroke="#FFFDF6" stroke-width="2" stroke-linejoin="round"/><path d="M27.2 15l1.8 1-1.8 1Z" fill="#FFFDF6"/><rect x="2" y="12.5" width="4" height="7" rx="1" fill="#F59AA5" stroke="#FFFDF6" stroke-width="2"/></g></svg></span><span class="how-lbl">Hoe is dit gemaakt?</span></button><div class="how-panel" id="how-panel" hidden><div class="how-stage" id="how-stage"><figure class="how-step" data-i="0"><svg class="how-art" viewBox="0 0 480 300" aria-hidden="true"><ellipse cx="210" cy="282" rx="190" ry="12" fill="#141414" opacity=".18"/><path d="M30 40l170 10v220L30 262Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M390 40l-170 10v220l170-8Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M200 50h20v220h-20Z" fill="#E8E2D0" stroke="#141414" stroke-width="4"/><path d="M372 40v226" stroke="#141414" stroke-width="7"/><text x="62" y="82" style="font:700 22px var(--hand)" fill="#141414">Pilea</text><g transform="translate(112 196)"><path d="M0 0V-46M0-20l-22-24M0-26l20-26" stroke="#1E7A3C" stroke-width="3" fill="none"/><circle cx="-24" cy="-48" r="13" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="21" cy="-56" r="14" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="0" cy="-56" r="11" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><path d="M-16 0h32l-4 22h-24Z" fill="#FFE24A" stroke="#141414" stroke-width="3"/></g><rect x="238" y="92" width="80" height="30" rx="6" fill="#CFE9F7" stroke="#2F6FD6" stroke-width="3"/><text x="248" y="114" style="font:700 19px var(--hand)" fill="#2F6FD6">1x/week</text><circle cx="250" cy="152" r="10" fill="#F5C400" stroke="#141414" stroke-width="2.5"/><path d="M268 154h70M240 186h96M240 212h80M240 238h60" stroke="#9AA" stroke-width="3" stroke-linecap="round"/><g transform="translate(270 196) rotate(-28)"><rect x="0" y="-9" width="150" height="18" fill="#2E9E4F" stroke="#141414" stroke-width="4"/><path d="M0 -9L-26 0 0 9Z" fill="#F2D3A8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0l9-3v6Z" fill="#2E9E4F"/></g><g transform="translate(300 232) rotate(-14)"><rect x="0" y="-9" width="140" height="18" fill="#F5C400" stroke="#141414" stroke-width="4"/><path d="M0 -9L-26 0 0 9Z" fill="#F2D3A8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0l9-3v6Z" fill="#F5C400"/></g><g transform="translate(300 266) rotate(-4)"><rect x="0" y="-9" width="120" height="18" fill="#D8263A" stroke="#141414" stroke-width="4"/><path d="M0 -9L-26 0 0 9Z" fill="#F2D3A8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0l9-3v6Z" fill="#D8263A"/></g></svg><figcaption><span class="how-num">stap 1 van 3</span><h3>Getekend</h3><p>Elke plant krijgt een fiche in een schriftje, met kleurpotloden en stiften: verzorging, licht, water, stekken.</p></figcaption></figure><figure class="how-step" data-i="1" hidden><svg class="how-art" viewBox="0 0 480 300" aria-hidden="true"><ellipse cx="240" cy="284" rx="200" ry="11" fill="#141414" opacity=".16"/><path d="M70 150l210-20 130 120-220 30Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M140 190l60-6M150 214l90-9M170 238l80-8" stroke="#9AA" stroke-width="4" stroke-linecap="round"/><circle cx="292" cy="206" r="12" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="316" cy="198" r="10" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><g transform="rotate(-8 250 110)"><rect x="170" y="20" width="160" height="230" rx="24" fill="#141414"/><rect x="182" y="40" width="136" height="186" rx="10" fill="#FFF8E1"/><path d="M200 150l70-7 40 40-74 9Z" fill="#FFFDF6" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><circle cx="262" cy="160" r="6" fill="#5DBB72"/><path d="M196 60h18M196 60v18M304 60h-18M304 60v18M196 206v-18M196 206h18M304 206v-18M304 206h-18" stroke="#D8263A" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="238" r="7" fill="#FFFDF6"/></g><g class="how-flash"><path d="M378 44l10 20 20 10-20 10-10 20-10-20-20-10 20-10Z" fill="#FFD60A" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M118 70l6 12 12 6-12 6-6 12-6-12-12-6 12-6Z" fill="#FFD60A" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></g></svg><figcaption><span class="how-num">stap 2 van 3</span><h3>Gefotografeerd</h3><p>Een foto van die bladzijde is de enige bron.</p></figcaption></figure><figure class="how-step" data-i="2" hidden><svg class="how-art" viewBox="0 0 480 300" aria-hidden="true"><ellipse cx="240" cy="284" rx="200" ry="11" fill="#141414" opacity=".16"/><g transform="rotate(-6 100 170)"><path d="M30 90h140v160H30Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M100 214V160M100 186l-20-16M100 176l18-18" stroke="#1E7A3C" stroke-width="3" fill="none"/><circle cx="78" cy="166" r="11" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="120" cy="156" r="12" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><path d="M86 214h28l-4 20H90Z" fill="#FFE24A" stroke="#141414" stroke-width="3"/></g><path class="how-arrow" d="M190 160q40-40 80-6" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M262 142l14 14-20 4" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="300" y="20" width="150" height="256" rx="24" fill="#141414"/><rect x="311" y="38" width="128" height="220" rx="10" fill="#2E9E4F"/><path d="M322 50h106" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round" opacity=".4"/><path d="M322 50h40" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/><g class="how-sway"><path d="M375 196V120M375 166l-26-20M375 150l24-24" stroke="#141414" stroke-width="4" fill="none"/><circle cx="347" cy="142" r="15" fill="#8ED19B" stroke="#141414" stroke-width="3.5"/><circle cx="401" cy="124" r="16" fill="#8ED19B" stroke="#141414" stroke-width="3.5"/><circle cx="375" cy="112" r="12" fill="#8ED19B" stroke="#141414" stroke-width="3.5"/></g><path d="M357 196h36l-5 26h-26Z" fill="#FFE24A" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><circle cx="375" cy="240" r="0" fill="none"/><path class="how-spark" d="M424 90l5 10 10 5-10 5-5 10-5-10-10-5 10-5Z" fill="#FFD60A" stroke="#141414" stroke-width="3"/></svg><figcaption><span class="how-num">stap 3 van 3</span><h3>Tot leven gebracht</h3><p>Met hulp van AI (Claude) wordt de foto een korte reel. De tekeningen mogen opgepimpt worden, de informatie niet: wat niet op de fiche staat, komt er niet in.</p></figcaption></figure></div><div class="how-nav"><button type="button" class="how-prev" id="how-prev" aria-label="Vorige stap">&larr;</button><span class="how-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><button type="button" class="how-next" id="how-next">Volgende &rarr;</button></div></div></section>'
+HOW_HTML = '<section class="how" aria-label="Hoe dit gemaakt is"><button type="button" class="how-btn" id="how-btn" aria-expanded="false" aria-controls="how-panel"><span class="pen"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)"><rect x="5" y="12.5" width="18" height="7" fill="#FFD60A" stroke="#FFFDF6" stroke-width="2"/><path d="M23 12.5l6 3.5-6 3.5Z" fill="#F2D3A8" stroke="#FFFDF6" stroke-width="2" stroke-linejoin="round"/><path d="M27.2 15l1.8 1-1.8 1Z" fill="#FFFDF6"/><rect x="2" y="12.5" width="4" height="7" rx="1" fill="#F59AA5" stroke="#FFFDF6" stroke-width="2"/></g></svg></span><span class="how-lbl">Hoe is dit gemaakt?</span></button><div class="how-panel" id="how-panel" hidden><div class="how-stage" id="how-stage"><figure class="how-step" data-i="0"><svg class="how-art" viewBox="0 0 480 300" aria-hidden="true"><ellipse cx="210" cy="282" rx="190" ry="12" fill="#141414" opacity=".18"/><path d="M30 40l170 10v220L30 262Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M390 40l-170 10v220l170-8Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M200 50h20v220h-20Z" fill="#E8E2D0" stroke="#141414" stroke-width="4"/><path d="M372 40v226" stroke="#141414" stroke-width="7"/><text x="62" y="82" style="font:700 22px var(--hand)" fill="#141414">Pilea</text><g transform="translate(112 196)"><path d="M0 0V-46M0-20l-22-24M0-26l20-26" stroke="#1E7A3C" stroke-width="3" fill="none"/><circle cx="-24" cy="-48" r="13" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="21" cy="-56" r="14" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="0" cy="-56" r="11" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><path d="M-16 0h32l-4 22h-24Z" fill="#FFE24A" stroke="#141414" stroke-width="3"/></g><rect x="238" y="92" width="80" height="30" rx="6" fill="#CFE9F7" stroke="#2F6FD6" stroke-width="3"/><text x="248" y="114" style="font:700 19px var(--hand)" fill="#2F6FD6">1x/week</text><circle cx="250" cy="152" r="10" fill="#F5C400" stroke="#141414" stroke-width="2.5"/><path d="M268 154h70M240 186h96M240 212h80M240 238h60" stroke="#9AA" stroke-width="3" stroke-linecap="round"/><g transform="translate(270 196) rotate(-28)"><rect x="0" y="-9" width="150" height="18" fill="#2E9E4F" stroke="#141414" stroke-width="4"/><path d="M0 -9L-26 0 0 9Z" fill="#F2D3A8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0l9-3v6Z" fill="#2E9E4F"/></g><g transform="translate(300 232) rotate(-14)"><rect x="0" y="-9" width="140" height="18" fill="#F5C400" stroke="#141414" stroke-width="4"/><path d="M0 -9L-26 0 0 9Z" fill="#F2D3A8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0l9-3v6Z" fill="#F5C400"/></g><g transform="translate(300 266) rotate(-4)"><rect x="0" y="-9" width="120" height="18" fill="#D8263A" stroke="#141414" stroke-width="4"/><path d="M0 -9L-26 0 0 9Z" fill="#F2D3A8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0l9-3v6Z" fill="#D8263A"/></g></svg><figcaption><span class="how-num">stap 1 van 3</span><h3>Getekend</h3><p>Elke plant krijgt een fiche in een schriftje, met kleurpotloden en stiften: verzorging, licht, water, stekken. Voor de nieuwste planten tekende Claude de fiche, op basis van algemene plantenkennis.</p></figcaption></figure><figure class="how-step" data-i="1" hidden><svg class="how-art" viewBox="0 0 480 300" aria-hidden="true"><ellipse cx="240" cy="284" rx="200" ry="11" fill="#141414" opacity=".16"/><path d="M70 150l210-20 130 120-220 30Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M140 190l60-6M150 214l90-9M170 238l80-8" stroke="#9AA" stroke-width="4" stroke-linecap="round"/><circle cx="292" cy="206" r="12" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="316" cy="198" r="10" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><g transform="rotate(-8 250 110)"><rect x="170" y="20" width="160" height="230" rx="24" fill="#141414"/><rect x="182" y="40" width="136" height="186" rx="10" fill="#FFF8E1"/><path d="M200 150l70-7 40 40-74 9Z" fill="#FFFDF6" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><circle cx="262" cy="160" r="6" fill="#5DBB72"/><path d="M196 60h18M196 60v18M304 60h-18M304 60v18M196 206v-18M196 206h18M304 206v-18M304 206h-18" stroke="#D8263A" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="238" r="7" fill="#FFFDF6"/></g><g class="how-flash"><path d="M378 44l10 20 20 10-20 10-10 20-10-20-20-10 20-10Z" fill="#FFD60A" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M118 70l6 12 12 6-12 6-6 12-6-12-12-6 12-6Z" fill="#FFD60A" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></g></svg><figcaption><span class="how-num">stap 2 van 3</span><h3>Gefotografeerd</h3><p>Een foto van die bladzijde is de enige bron.</p></figcaption></figure><figure class="how-step" data-i="2" hidden><svg class="how-art" viewBox="0 0 480 300" aria-hidden="true"><ellipse cx="240" cy="284" rx="200" ry="11" fill="#141414" opacity=".16"/><g transform="rotate(-6 100 170)"><path d="M30 90h140v160H30Z" fill="#FFFDF6" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M100 214V160M100 186l-20-16M100 176l18-18" stroke="#1E7A3C" stroke-width="3" fill="none"/><circle cx="78" cy="166" r="11" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><circle cx="120" cy="156" r="12" fill="#5DBB72" stroke="#1E7A3C" stroke-width="3"/><path d="M86 214h28l-4 20H90Z" fill="#FFE24A" stroke="#141414" stroke-width="3"/></g><path class="how-arrow" d="M190 160q40-40 80-6" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M262 142l14 14-20 4" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="300" y="20" width="150" height="256" rx="24" fill="#141414"/><rect x="311" y="38" width="128" height="220" rx="10" fill="#2E9E4F"/><path d="M322 50h106" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round" opacity=".4"/><path d="M322 50h40" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/><g class="how-sway"><path d="M375 196V120M375 166l-26-20M375 150l24-24" stroke="#141414" stroke-width="4" fill="none"/><circle cx="347" cy="142" r="15" fill="#8ED19B" stroke="#141414" stroke-width="3.5"/><circle cx="401" cy="124" r="16" fill="#8ED19B" stroke="#141414" stroke-width="3.5"/><circle cx="375" cy="112" r="12" fill="#8ED19B" stroke="#141414" stroke-width="3.5"/></g><path d="M357 196h36l-5 26h-26Z" fill="#FFE24A" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><circle cx="375" cy="240" r="0" fill="none"/><path class="how-spark" d="M424 90l5 10 10 5-10 5-5 10-5-10-10-5 10-5Z" fill="#FFD60A" stroke="#141414" stroke-width="3"/></svg><figcaption><span class="how-num">stap 3 van 3</span><h3>Tot leven gebracht</h3><p>Met hulp van AI (Claude) wordt de foto een korte reel. De tekeningen mogen opgepimpt worden, de informatie niet: wat niet op de fiche staat, komt er niet in. Ook de plek in huis volgt de fiche.</p></figcaption></figure></div><div class="how-nav"><button type="button" class="how-prev" id="how-prev" aria-label="Vorige stap">&larr;</button><span class="how-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><button type="button" class="how-next" id="how-next">Volgende &rarr;</button></div></div></section>'
 
 def build_overview():
     links = ARTIFACT_LINKS if ARTIFACT else {}
@@ -888,7 +896,7 @@ def build_overview():
     mini_svg = room_svg(links)
     mini_svg = _re.sub(r'<title>.*?</title>', '', mini_svg)
     mini_svg = _re.sub(r'<rect class="hit"[^>]*/>', '', mini_svg)
-    mini_svg = _re.sub(r'<a class="([^"]*)"[^>]*>', r'<g class="\1">', mini_svg).replace('</a>', '</g>').replace('class="room"', 'class="minisvg"').replace(' role="group" aria-label="Huiskamer met de planten op hun plek"', ' focusable="false"')
+    mini_svg = _re.sub(r'<a class="([^"]*)"[^>]*>', r'<g class="\1">', mini_svg).replace('</a>', '</g>').replace('class="room"', 'class="minisvg"').replace(' role="group" aria-label="Huiskamer en serre met de planten op hun plek"', ' focusable="false"')
     defs = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{PL_LEAF}{FI_LEAF}</defs></svg>'
     SMOOTH_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'smooth.css')).read()
     core = f'<title>Snap je plant</title>\n{FONTS}\n<style>{OV_CSS}</style>\n<style id="smooth">{SMOOTH_CSS}</style>\n'
@@ -896,6 +904,7 @@ def build_overview():
             f'<h1>Snap je plant</h1><p class="hand">waar zet ik mijn plant? klik erop</p>\n'
             f'<div class="roomwrap">{room_svg(links)}</div>\n'
             f'<div class="mini" id="mini" aria-hidden="true">{mini_svg}<div class="vp" id="vp"><svg class="hand" viewBox="0 0 40 44" aria-hidden="true"><path d="M17 41c-5-3-9-9-10-13-1-3 2-5 4-3l4 4V8c0-3 5-3 5 0v11c0-3 5-3 5 0v2c0-3 5-3 5 0v2c0-3 5-3 5 0v7c0 5-2 8-5 11Z" fill="#FFFDF6" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg></div></div>\n'
+            '<nav class="rooms" aria-label="Kamers"><button type="button" data-x="0" aria-pressed="true">Huiskamer</button><button type="button" data-x="1236" aria-pressed="false">Serre</button></nav>\n'
             f'<p class="legend"><span><i></i>een plant op haar plek</span><span><i class="g"></i>doorschijnend: kan hier ook staan</span></p>\n'
             f'{HOW_HTML}\n'
             f'</div>\n<script>{OV_JS}</script>\n')
