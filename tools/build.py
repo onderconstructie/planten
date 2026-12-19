@@ -219,7 +219,6 @@ def page(slug, title, desc, scenes, extra_css=''):
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#FFD60A">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Snap je plant">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
@@ -637,7 +636,7 @@ h1{font:800 clamp(48px,11vw,104px)/.88 var(--display);letter-spacing:-.04em;marg
 .hand{font:700 clamp(26px,5.4vw,36px)/1 var(--hand);margin:8px 0 20px}
 .roomwrap{border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);overflow-x:auto;overflow-y:hidden;background:#F6EFE2;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 svg.room{display:block;height:clamp(380px,68vh,600px);width:auto;max-width:none}
-.get{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px auto 8px;text-align:center}.get-btn{display:inline-flex;align-items:center;gap:10px;font:800 18px/1 var(--display);padding:14px 22px;border:3px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 #2E9E4F;cursor:pointer}.get-btn svg{width:22px;height:22px}.get-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2E9E4F}.get-btn:focus-visible,.get-url button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}.get-hint{font:700 20px/1.2 var(--hand);margin:0;max-width:30ch}.get-url{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0;font:600 14px/1.3 var(--display)}.get-url button{font:700 14px/1 var(--display);padding:7px 12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);cursor:pointer}@media (display-mode:standalone){.get-btn{display:none}}
+.get{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px auto 8px;text-align:center}.get-url button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}.get-url{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0;font:600 14px/1.3 var(--display)}.get-url button{font:700 14px/1 var(--display);padding:7px 12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);cursor:pointer}@media (display-mode:standalone){}
 .rooms{display:flex;gap:10px;justify-content:center;margin:6px auto 2px}.rooms button{font:800 16px/1 var(--display);padding:9px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}.rooms button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.rooms button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.rooms button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .mini{position:relative;width:max-content;margin:14px auto 4px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#F6EFE2;cursor:pointer;touch-action:none}
 .mini .minisvg{display:block;height:72px;width:auto}
@@ -763,20 +762,10 @@ h2.all{font:800 clamp(28px,6vw,44px)/1 var(--display);letter-spacing:-.03em;marg
 """
 
 OV_JS = r"""
-(()=>{const b=document.getElementById('get-btn');if(!b)return;const h=document.getElementById('get-hint'),c=document.getElementById('get-copy');
- const URL_='https://onderconstructie.github.io/planten/';let dp=null;
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const say=t=>{h.textContent=t;h.hidden=false};
- b.addEventListener('click',async()=>{
-  if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')say('Gelukt: de app staat op je startscherm.')}catch(e){}dp=null;return}
-  if(ios){say('Tik in Safari onderaan op de deelknop en kies "Zet op beginscherm".');return}
-  if(/android/i.test(navigator.userAgent)){say('Open het menu met de drie puntjes en kies "App installeren" of "Toevoegen aan startscherm".');return}
-  say('Open deze pagina op je gsm, of stuur jezelf de link. Daar kun je de app op je startscherm zetten.');
- });
+(()=>{const c=document.getElementById('get-copy');if(!c)return;const URL_='https://onderconstructie.github.io/planten/';
  c.addEventListener('click',async()=>{
   if(navigator.share){try{await navigator.share({title:'Snap je plant',url:URL_});return}catch(e){if(e&&e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(URL_);c.textContent='gekopieerd'}catch(e){say(URL_)}
+  try{await navigator.clipboard.writeText(URL_);c.textContent='gekopieerd'}catch(e){c.textContent=URL_}
   setTimeout(()=>c.textContent='kopieer link',2000);
  });
 })();
@@ -980,7 +969,7 @@ def build_overview():
             '<nav class="rooms" aria-label="Kamers"><button type="button" data-x="0" aria-pressed="true">Zithoek</button><button type="button" data-x="1236" aria-pressed="false">Groot raam</button></nav>\n'
             f'<p class="legend"><span><i></i>een plant op haar plek</span><span><i class="g"></i>doorschijnend: kan hier ook staan</span></p>\n'
             f'{HOW_HTML}\n'
-            + ('' if ARTIFACT else '<section class="get" aria-label="De app op je gsm"><button type="button" class="get-btn" id="get-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Zet de app op je gsm</button><p class="get-hint" id="get-hint" hidden></p><p class="get-url"><span>onderconstructie.github.io/planten</span><button type="button" id="get-copy">kopieer link</button></p></section>\n') +
+            + ('' if ARTIFACT else '<section class="get" aria-label="Link naar deze pagina"><p class="get-url"><span>onderconstructie.github.io/planten</span><button type="button" id="get-copy">kopieer link</button></p></section>\n') +
             f'</div>\n<script>{OV_JS}</script>\n')
     if ARTIFACT:
         path = os.path.join(OUT, 'overzicht.html'); open(path, 'w').write(core + main)
@@ -989,7 +978,7 @@ def build_overview():
         open(path, 'w').write('<!DOCTYPE html>\n<html lang="nl">\n<head>\n<meta charset="UTF-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
             '<meta name="description" content="Welke plant past waar in je huiskamer? Geanimeerde plantenfiches, getekend in een schriftje.">\n'
-            '<meta name="theme-color" content="#FFD60A">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
+            '<meta name="theme-color" content="#FFD60A">\n\n'
             '<meta name="apple-mobile-web-app-title" content="Snap je plant">\n<link rel="manifest" href="manifest.webmanifest">\n'
             '<link rel="icon" href="favicon.ico?v=2" sizes="32x32">\n<link rel="icon" href="icons/icon.svg?v=2" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">\n'
             + core + '</head>\n<body>\n' + main + '</body>\n</html>\n')

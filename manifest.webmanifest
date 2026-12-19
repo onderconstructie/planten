@@ -5,8 +5,7 @@
   "lang": "nl",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
+  "display": "browser",
   "background_color": "#FFD60A",
   "theme_color": "#FFD60A",
   "categories": [
