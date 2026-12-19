@@ -5,7 +5,7 @@ import sys, os, math
 
 OUT = sys.argv[1]
 ARTIFACT = '--artifact' in sys.argv
-ORDER = ['rubberboom', 'pannenkoekenplant', 'vrouwentong', 'graslelie', 'koffieplant', 'geldboom', 'watercastanje', 'paradijsvogelplant', 'vredeslelie', 'pothos', 'siernetel', 'zz-plant', 'clusia', 'aloe-vera', 'benjamin', 'kokospalm', 'vioolbladplant', 'bananenplant']  # volgorde voor swipen tussen planten; nieuwe plant hier toevoegen
+ORDER = ['rubberboom', 'pannenkoekenplant', 'vrouwentong', 'graslelie', 'koffieplant', 'geldboom', 'watercastanje', 'paradijsvogelplant', 'vredeslelie', 'pothos', 'siernetel', 'zz-plant', 'aloe-vera', 'benjamin', 'kokospalm', 'vioolbladplant', 'bananenplant']  # volgorde voor swipen tussen planten; nieuwe plant hier toevoegen
 import json
 INK = '#141414'
 
@@ -600,7 +600,7 @@ def room_svg(links):
 <path d="M218 96H530A16 16 0 0 1 546 112V306A16 16 0 0 1 530 322H392L374 342 356 322H218A16 16 0 0 1 202 306V112A16 16 0 0 1 218 96Z" fill="#FFFDF6" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
 <text x="374" y="130" text-anchor="middle" style="font:800 22px var(--display)" fill="{I}">Vrij plekje</text>
 <text x="374" y="156" text-anchor="middle" style="font:700 22px var(--hand)" fill="{I}">veel licht achter vitrage. Past hier:</text>
-<a class="fl" href="{_lk("koffieplant")}"><rect x="232" y="170" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="198" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Koffieplant &#8594;</text></a><a class="fl" href="{_lk("clusia")}"><rect x="232" y="218" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="246" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Clusia &#8594;</text></a><a class="fl" href="{_lk("pothos")}"><rect x="232" y="266" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="294" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Pothos &#8594;</text></a>
+<a class="fl" href="{_lk("koffieplant")}"><rect x="232" y="170" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="198" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Koffieplant &#8594;</text></a><a class="fl" href="{_lk("graslelie")}"><rect x="232" y="218" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="246" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Graslelie &#8594;</text></a><a class="fl" href="{_lk("pothos")}"><rect x="232" y="266" width="284" height="40" rx="20" fill="#2E9E4F" stroke="{I}" stroke-width="3"/><text x="374" y="294" text-anchor="middle" style="font:800 21px var(--display)" fill="#FFFDF6">Pothos &#8594;</text></a>
 </g>'''
     def one(pl, x, y, s, hang, ghost, href, plain):
         h = ''

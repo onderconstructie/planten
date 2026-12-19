@@ -14,7 +14,6 @@ Korte geanimeerde plantenfiches, gebaseerd op handgetekende notities.
 - [Pothos](https://onderconstructie.github.io/planten/pothos/) (Epipremnum aureum)
 - [Siernetel](https://onderconstructie.github.io/planten/siernetel/) (Coleus scutellarioides)
 - [ZZ-plant](https://onderconstructie.github.io/planten/zz-plant/) (Zamioculcas zamiifolia)
-- [Clusia](https://onderconstructie.github.io/planten/clusia/) (Clusia rosea)
 - [Aloë vera](https://onderconstructie.github.io/planten/aloe-vera/) (Aloe vera)
 - [Benjamin](https://onderconstructie.github.io/planten/benjamin/) (Ficus benjamina)
 - [Kokospalm](https://onderconstructie.github.io/planten/kokospalm/) (Cocos nucifera)

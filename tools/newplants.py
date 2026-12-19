@@ -154,17 +154,6 @@ def zz_art():
         out += _leaf(x, y, a, 30, 11, '#2C7A45', vein='#5FB070', sw=2.6)
     return out + _pot()
 
-def clusia_art():
-    out = _shadow() + '<path d="M150 240V70M150 160L112 116M150 150L194 110" stroke="#6B5A3A" stroke-width="6" fill="none" stroke-linecap="round"/>'
-    d = 'M0 0C-8 -10 -30 -28 -28 -52C-26 -70 -12 -78 0 -78C12 -78 26 -70 28 -52C30 -28 8 -10 0 0Z'
-    def cl(x, y, rot, s=1):
-        return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><path d="{d}" fill="#4E8F5A" stroke="{INK}" stroke-width="{3.5/s:.2f}" stroke-linejoin="round"/>'
-                f'<path d="{d}" fill="none" stroke="#C0573E" stroke-width="1.4" transform="scale(.94) translate(0 -2)" opacity=".7"/><path d="M0 -4V-70" stroke="#A7D3A0" stroke-width="2"/></g>')
-    for (x, y, rot, s) in [(150, 208, -58, 1), (150, 208, 58, 1), (150, 170, -48, .95), (150, 170, 48, .95), (112, 118, -30, .85),
-                           (114, 118, 40, .75), (194, 112, 30, .85), (192, 112, -40, .75), (150, 80, -16, .8), (150, 80, 16, .8)]:
-        out += cl(x, y, rot, s)
-    return out + _pot()
-
 def aloe_art():
     out = _shadow()
     for (rot, L) in [(-64, 110), (-44, 136), (-24, 154), (-6, 166), (12, 162), (30, 148), (50, 128), (68, 104), (0, 120)]:
@@ -427,7 +416,7 @@ NEW = [
              ('Geduld', 'koffiebloem', 'Bloemen na een paar jaar', 'wit en geurig, daarna bessen')],
        tox=('Niet laten opeten', 'blad en bessen bevatten cafeïne'),
        recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'licht vochtig', B), ('Lucht', 'vochtig houden', '#8FD3D5'), ('Plaats', 'warm, geen tocht', G), ('Bloei', 'na een paar jaar', P), ('Kat', 'blad niet laten opeten', R)],
-       spot=(2800, 470, 0.5), tagtxt='veel licht, geen felle zon', zone='fel'),
+       spot=(2860, 470, 0.52), tagtxt='veel licht, geen felle zon', zone='fel'),
   dict(slug='geldboom', air=(['tolueen', 'xyleen', 'ethylbenzeen', 'benzeen'], 'RSC Advances, 2023'), name='Geldboom', common='de geldboom (jadeplant)', sci='Crassula ovata', art=geldboom_art, propleaf=_pl('#5E9E6A', 26, 14),
        light=('zon', 'Veel licht', 'een beetje zon mag'),
        water=('Weinig', 'laat de grond uitdrogen', 'in de winter ongeveer 1x per maand', 'maand'),
@@ -484,13 +473,6 @@ NEW = [
        tox=('Giftig voor huisdieren', 'irriteert mond en keel'),
        recap=[('Licht', 'weinig tot veel', Y), ('Water', 'zeer weinig', B), ('Blad', 'afstoffen', G), ('Groei', 'traag', '#8FD3D5'), ('Stekken', 'blaadje, met geduld', P), ('Kat', 'giftig', R)],
        spot=(3180, 690, 0.48), tagtxt='weinig tot veel licht', zone='schaduw'),
-  dict(slug='clusia', air=None, name='Clusia', common='de clusia', sci='Clusia rosea', art=clusia_art, propleaf=lambda x, y, s=1: _leaf(x, y, 0, 46 * s, 24 * s, '#4E8F5A'),
-       light=('veel', '', 'een beetje ochtendzon mag'),
-       water=('Matig', 'als de bovenlaag droog is', 'ze vergeeft het als je eens vergeet', None),
-       tips=[('Blad', 'stof', 'Afstoffen', 'het dikke blad vangt stof'), ('Plaats', 'tocht', 'Warm en uit de tocht', '')],
-       prop=('grond', 'Stekken', 'een kopstek in vochtige grond'),
-       recap=[('Licht', 'veel, wat ochtendzon', Y), ('Water', 'als de bovenlaag droog is', B), ('Blad', 'afstoffen', G), ('Plaats', 'warm, geen tocht', '#8FD3D5'), ('Stekken', 'kopstek', P), ('Blad', 'dik en leerachtig', O)],
-       spot=(2930, 470, 0.48), tagtxt='veel licht, wat ochtendzon', zone='fel'),
   dict(slug='aloe-vera', air=(['formaldehyde'], 'Wolverton (NASA), 1993'), name='Aloë vera', common='de aloë vera', sci='Aloe vera', art=aloe_art, propleaf=_pl('#7FAF86', 46, 12), h2size=14,
        light=('zon', 'Volle zon', 'hoe meer licht, hoe compacter'),
        water=('Weinig', 'laat de grond uitdrogen', 'in de winter bijna niets', 'maand'),
