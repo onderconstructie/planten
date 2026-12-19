@@ -218,8 +218,9 @@ def page(slug, title, desc, scenes, extra_css=''):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Snap je plant">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../icons/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
 {core}</head>
 <body>
 <a class="home" href="../"><span aria-hidden="true" style="font-size:24px;line-height:1">&larr;</span><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M6 22V11a10 10 0 0 1 20 0v11Z" fill="#E9A27F"/><rect x="6.5" y="7" width="19" height="9" rx="4.5" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><rect x="2.5" y="13" width="27" height="8.5" rx="4.2" fill="#F2E8D8" stroke="#141414" stroke-width="2"/><circle cx="11" cy="11.6" r="2.6" fill="#9BB9EE" stroke="#141414" stroke-width="1.4"/><path d="M7 21.5l-.7 3M25 21.5l.7 3" stroke="#8C5A3A" stroke-width="2" stroke-linecap="round"/></svg>Terug naar de kamer</a>
@@ -917,7 +918,7 @@ def build_overview():
             '<meta name="description" content="Welke plant past waar in je huiskamer? Geanimeerde plantenfiches, getekend in een schriftje.">\n'
             '<meta name="theme-color" content="#FFD60A">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Snap je plant">\n<link rel="manifest" href="manifest.webmanifest">\n'
-            '<link rel="icon" href="icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
+            '<link rel="icon" href="favicon.ico?v=2" sizes="32x32">\n<link rel="icon" href="icons/icon.svg?v=2" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">\n'
             + core + '</head>\n<body>\n' + main + '</body>\n</html>\n')
     print('geschreven', path)
 
