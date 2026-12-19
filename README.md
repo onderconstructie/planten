@@ -6,20 +6,20 @@ Korte geanimeerde plantenfiches, gebaseerd op handgetekende notities.
 - [Pannenkoekenplant](https://onderconstructie.github.io/planten/pannenkoekenplant/) (Pilea peperomioides)
 - [Vrouwentong](https://onderconstructie.github.io/planten/vrouwentong/) (Sansevieria)
 - [Graslelie](https://onderconstructie.github.io/planten/graslelie/) (Chlorophytum comosum)
-- [Koffieplant](https://onderconstructie.github.io/planten/koffieplant/) (Coffea arabica), fiche door Claude
-- [Geldboom](https://onderconstructie.github.io/planten/geldboom/) (Crassula ovata), fiche door Claude
-- [Watercastanje](https://onderconstructie.github.io/planten/watercastanje/) (Pachira aquatica), fiche door Claude
-- [Paradijsvogelplant](https://onderconstructie.github.io/planten/paradijsvogelplant/) (Strelitzia), fiche door Claude
-- [Vredeslelie](https://onderconstructie.github.io/planten/vredeslelie/) (Spathiphyllum), fiche door Claude
-- [Pothos](https://onderconstructie.github.io/planten/pothos/) (Epipremnum aureum), fiche door Claude
-- [Siernetel](https://onderconstructie.github.io/planten/siernetel/) (Coleus scutellarioides), fiche door Claude
-- [ZZ-plant](https://onderconstructie.github.io/planten/zz-plant/) (Zamioculcas zamiifolia), fiche door Claude
-- [Clusia](https://onderconstructie.github.io/planten/clusia/) (Clusia rosea), fiche door Claude
-- [Aloë vera](https://onderconstructie.github.io/planten/aloe-vera/) (Aloe vera), fiche door Claude
-- [Benjamin](https://onderconstructie.github.io/planten/benjamin/) (Ficus benjamina), fiche door Claude
-- [Kokospalm](https://onderconstructie.github.io/planten/kokospalm/) (Cocos nucifera), fiche door Claude
-- [Vioolbladplant](https://onderconstructie.github.io/planten/vioolbladplant/) (Ficus lyrata), fiche door Claude
-- [Bananenplant](https://onderconstructie.github.io/planten/bananenplant/) (Musa), fiche door Claude
+- [Koffieplant](https://onderconstructie.github.io/planten/koffieplant/) (Coffea arabica)
+- [Geldboom](https://onderconstructie.github.io/planten/geldboom/) (Crassula ovata)
+- [Watercastanje](https://onderconstructie.github.io/planten/watercastanje/) (Pachira aquatica)
+- [Paradijsvogelplant](https://onderconstructie.github.io/planten/paradijsvogelplant/) (Strelitzia)
+- [Vredeslelie](https://onderconstructie.github.io/planten/vredeslelie/) (Spathiphyllum)
+- [Pothos](https://onderconstructie.github.io/planten/pothos/) (Epipremnum aureum)
+- [Siernetel](https://onderconstructie.github.io/planten/siernetel/) (Coleus scutellarioides)
+- [ZZ-plant](https://onderconstructie.github.io/planten/zz-plant/) (Zamioculcas zamiifolia)
+- [Clusia](https://onderconstructie.github.io/planten/clusia/) (Clusia rosea)
+- [Aloë vera](https://onderconstructie.github.io/planten/aloe-vera/) (Aloe vera)
+- [Benjamin](https://onderconstructie.github.io/planten/benjamin/) (Ficus benjamina)
+- [Kokospalm](https://onderconstructie.github.io/planten/kokospalm/) (Cocos nucifera)
+- [Vioolbladplant](https://onderconstructie.github.io/planten/vioolbladplant/) (Ficus lyrata)
+- [Bananenplant](https://onderconstructie.github.io/planten/bananenplant/) (Musa)
 
 
-De eerste vier fiches zijn handgetekend. De veertien planten in de serre kregen een fiche die Claude zelf tekende op basis van algemene plantenkennis (tools/newplants.py).
+De eerste fiches zijn zelf getekend. Op basis daarvan zijn de andere met Claude verder uitgewerkt (tools/newplants.py). De living loopt verder naar een groot raam, met plekken voor volle zon, fel licht achter vitrage en halfschaduw.

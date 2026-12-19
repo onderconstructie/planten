@@ -1,5 +1,4 @@
-# Nieuwe planten (december 2026). Deze fiches tekende Claude zelf, op basis van algemene
-# plantenkennis, in de stijl van de handgetekende fiches. Wordt door build.py ingelezen
+# Nieuwe planten (december 2026), uitgewerkt met Claude op basis van de eerste, handgetekende fiches. Wordt door build.py ingelezen
 # (gedeelde globals: INK, page, sun, drop, spray, ghs, SKULL, recap, dust_wipe, light_scene).
 import math as _m
 
@@ -360,7 +359,7 @@ def _tox_scene(title, note):
 
 def build_new(p):
     leaf = p['propleaf']
-    scenes = [dict(dur=5600, bg='#2E9E4F', dark=True, html=f'''<span class="tag a">Fiche door Claude</span>
+    scenes = [dict(dur=5600, bg='#2E9E4F', dark=True, html=f'''<span class="tag a">Plantenfiche</span>
 <svg class="art" viewBox="{p.get('introvb','0 0 300 335')}" aria-hidden="true" style="width:80cqw">{p['art']()}</svg>
 <div class="col"><h2 class="a d3" style="font-size:{p.get('h2size',12)}cqw">{p['sci']}</h2><p class="note a d4" style="font-size:10cqw;color:var(--pot)">{p['common']}</p></div>''')]
     scenes.append(dict(dur=5600, bg='#FFF6C2', html=_light_scene(*p['light'])))
@@ -376,9 +375,9 @@ def build_new(p):
     if p.get('tox'):
         scenes.append(dict(dur=5400, bg='#FFFDF6', html=_tox_scene(*p['tox'])))
     scenes.append(dict(dur=6500, bg=INK, dark=True, html=f'''{recap(p['recap'])}
-<p class="note a d6" style="color:var(--desk);font-size:8cqw">{p['sci']} · fiche door Claude</p>'''))
+<p class="note a d6" style="color:var(--desk);font-size:8cqw">{p['sci']}</p>'''))
     page(p['slug'], f"{p['name']} in een minuutje",
-         f"Geanimeerde explainer over de {p['name'].lower()} ({p['sci']}). Deze fiche tekende Claude op basis van algemene plantenkennis.", scenes)
+         f"Geanimeerde explainer over de {p['name'].lower()} ({p['sci']}).", scenes)
 
 def _pl(fill, L=40, W=14):
     return lambda x, y, s=1: _leaf(x, y, 0, L * s, W * s, fill)
@@ -501,49 +500,58 @@ NEW = [
 for _p in NEW:
     build_new(_p)
 
-# ---------- de serre (rechts van de huiskamer) ----------
+# ---------- de living loopt verder: groot raam en een rustige hoek ----------
 ROOM_W = 3240
 
 def serre_svg():
     I = INK
-    x0, gx0, gx1, y0, y1 = 1236, 1262, 3010, 44, 520
+    WALL, OAK, OAKLINE = '#F6EFE2', '#EBCB9C', '#D2A774'
+    gx0, gx1, y0, y1 = 1330, 2960, 92, 500
     CUR = 2250
-    chips = ''.join(f'<circle cx="{1240 + (k*137) % 1990}" cy="{570 + (k*53) % 128}" r="{2 + k%3}" fill="{["#E39B7B","#9BB9EE","#B9C7A8","#D9C9A8"][k%4]}"/>' for k in range(200))
-    cols = list(range(gx0, gx1 + 1, 124)) + [gx1]
-    mull = ''.join(f'<path d="M{x} {y0}V{y1}" stroke="{I}" stroke-width="6"/>' for x in cols) + ''.join(f'<path d="M{gx0} {y}H{gx1}" stroke="{I}" stroke-width="6"/>' for y in (y0, 204, 364, y1))
-    hedge = ''.join(f'<circle cx="{x}" cy="{454 + (x*7) % 14}" r="{34 + (x*3) % 10}" fill="#6FAE6A"/>' for x in range(gx0, gx1 + 40, 46))
-    rain = ''.join(f'<path d="M{x} {y}l-8 22" stroke="#3E5F9E" stroke-width="4" stroke-linecap="round"/>' for x, y in [(gx0 + (k*97) % (gx1-gx0), 60 + (k*71) % 360) for k in range(36)])
-    stars = ''.join(f'<circle cx="{gx0 + (k*131) % (gx1-gx0)}" cy="{70 + (k*61) % 300}" r="2.4" fill="#FFFDF6"/>' for k in range(22))
-    bulbs = ''.join(f'<circle cx="{x}" cy="{30 + (x//60) % 2 * 10}" r="7" fill="#FFE9A8" stroke="{I}" stroke-width="2.5"/>' for x in range(1290, 3220, 60))
-    glow = ''.join(f'<circle cx="{x}" cy="34" r="46" fill="url(#glow)"/>' for x in range(1290, 3220, 60))
-    folds = ''.join(f'<path d="M{x} {y0}V300" stroke="#E9E1CF" stroke-width="3"/>' for x in range(CUR+26, gx1, 34))
+    boards = ''.join(f'<path d="M{x} 560L{x + (x - 2200) * 0.12:.0f} 700" stroke="{OAKLINE}" stroke-width="3"/>' for x in range(1200, 3300, 110))
+    panes = [gx0, 1590, 1850, 2110, 2380, 2650, gx1]
+    mull = ''.join(f'<path d="M{x} {y0}V{y1}" stroke="{I}" stroke-width="7"/>' for x in panes[1:-1]) + f'<path d="M{gx0} 176H{gx1}" stroke="{I}" stroke-width="7"/>'
+    roofs = ''
+    for k, x in enumerate(range(gx0 - 40, gx1 + 40, 150)):
+        h = 250 + (k * 53) % 90
+        roofs += (f'<path d="M{x} {y1}V{h}l40-50h70l40 50V{y1}Z" fill="{["#C98B6E","#D9B79A","#B9A08A","#CFA48A"][k%4]}" stroke="{I}" stroke-width="4" opacity=".85"/>'
+                  f'<rect x="{x+30}" y="{h+30}" width="24" height="32" fill="#9FD3F0" stroke="{I}" stroke-width="3" opacity=".8"/><rect x="{x+96}" y="{h+30}" width="24" height="32" fill="#9FD3F0" stroke="{I}" stroke-width="3" opacity=".8"/>')
+    trees = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r, c in [(1450, 330, 80, '#5E9E58'), (1510, 370, 56, '#6FAE6A'), (2520, 350, 70, '#5E9E58'), (2580, 390, 48, '#6FAE6A')])
+    rain = ''.join(f'<path d="M{x} {y}l-8 22" stroke="#3E5F9E" stroke-width="4" stroke-linecap="round"/>' for x, y in [(gx0 + (k*97) % (gx1-gx0), y0 + 20 + (k*71) % 380) for k in range(40)])
+    stars = ''.join(f'<circle cx="{gx0 + (k*131) % (gx1-gx0)}" cy="{y0 + 16 + (k*61) % 140}" r="2.4" fill="#FFFDF6"/>' for k in range(22))
+    folds = ''.join(f'<path d="M{x} {y0-14}V{y1+6}" stroke="#E2D8C2" stroke-width="3"/>' for x in range(CUR + 18, gx1 + 10, 30))
     stool = lambda x: (f'<path d="M{x-44} 556H{x+44}V568H{x-44}Z" fill="#C98B5E" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>'
                        f'<path d="M{x-34} 568L{x-44} 690M{x+34} 568L{x+44} 690M{x} 568V690" stroke="{I}" stroke-width="7" stroke-linecap="round"/>'
                        f'<path d="M{x-34} 568L{x-44} 690M{x+34} 568L{x+44} 690M{x} 568V690" stroke="#C98B5E" stroke-width="3" stroke-linecap="round"/>')
-    return f'''<!-- serre -->
-<rect x="{x0}" y="0" width="{ROOM_W-x0}" height="560" fill="#EEF2E8"/>
-<clipPath id="glass"><rect x="{gx0}" y="{y0}" width="{gx1-gx0}" height="{y1-y0}"/></clipPath>
+    tag = lambda x, w, txt, col: (f'<rect x="{x}" y="14" width="{w}" height="44" rx="10" fill="#FFFDF6" stroke="{I}" stroke-width="3"/>'
+                                  f'<text x="{x + w // 2}" y="46" text-anchor="middle" class="lbl" fill="{col}" style="font-size:30px">{txt}</text>')
+    return f'''<!-- de living loopt verder -->
+<rect x="1200" y="0" width="{ROOM_W-1200}" height="560" fill="{WALL}"/>
+<path d="M1200 0H1236V560H1200Z" fill="#EDE2CF"/><path d="M1236 0V560" stroke="{I}" stroke-width="2" opacity=".25"/>
 <rect class="sky" x="{gx0}" y="{y0}" width="{gx1-gx0}" height="{y1-y0}" fill="#BFE3FF"/>
-<g clip-path="url(#glass)"><g class="stars" opacity="0">{stars}</g>
-<path d="M1420 520V380" stroke="#7A5E44" stroke-width="16"/><circle cx="1420" cy="350" r="70" fill="#5E9E58"/><circle cx="1470" cy="380" r="46" fill="#6FAE6A"/>
-{hedge}<g class="rain" opacity="0">{rain}</g></g>
-<rect x="{CUR}" y="{y0}" width="{gx1-CUR}" height="{300-y0}" fill="#FFFDF6" opacity=".82"/>{folds}
-<path d="M{CUR} 300H{gx1}" stroke="#C9B48A" stroke-width="8"/>
+<clipPath id="bigwin"><rect x="{gx0}" y="{y0}" width="{gx1-gx0}" height="{y1-y0}"/></clipPath>
+<g clip-path="url(#bigwin)"><g class="stars" opacity="0">{stars}</g>{roofs}{trees}<g class="rain" opacity="0">{rain}</g></g>
+<g opacity=".78"><rect x="{CUR}" y="{y0-14}" width="{gx1-CUR+12}" height="{y1-y0+20}" fill="#FFFDF6"/></g>{folds}
 {mull}
-<rect x="{gx0-6}" y="{y0-6}" width="{gx1-gx0+12}" height="{y1-y0+12}" fill="none" stroke="{I}" stroke-width="8"/>
-<path d="M{gx1+4} 0H{ROOM_W}V560H{gx1+4}Z" fill="#E4E2D8"/><path d="M{gx1+4} 0H{ROOM_W}V560H{gx1+4}Z" fill="{I}" opacity=".10"/>
-<path d="M{x0} 18H{ROOM_W}" stroke="{I}" stroke-width="10"/>
-<g class="lampglow" opacity="0">{glow}</g>
-<path d="M1262 22Q1800 52 2300 26T3220 30" stroke="{I}" stroke-width="2" fill="none"/>{bulbs}
-<rect x="{x0}" y="560" width="{ROOM_W-x0}" height="140" fill="#E6E0D4"/>{chips}
-<path d="M{gx1} 560L{ROOM_W} 560V700H{gx1-40}Z" fill="{I}" opacity=".10"/>
-<g class="beamwrap"><path class="beam" d="M1262 560H{CUR}L{CUR+70} 700H1300Z" fill="#FFE24A" opacity=".42"/></g>
-<path d="M{x0} 560H{ROOM_W}" stroke="{I}" stroke-width="6"/>
-<path d="M2730 470H2990V484H2730Z" fill="#C98B5E" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
-<path d="M2748 484V574M2972 484V574" stroke="{I}" stroke-width="8" stroke-linecap="round"/>
+<rect x="{gx0}" y="{y0}" width="{gx1-gx0}" height="{y1-y0}" fill="none" stroke="{I}" stroke-width="9" stroke-linejoin="round"/>
+<path d="M{gx0-20} {y0-16}H{gx1+24}" stroke="{I}" stroke-width="6" stroke-linecap="round"/>
+<path d="M{gx0-16} {y1}H{gx1+16}V{y1+16}H{gx0-16}Z" fill="#FFFDF6" stroke="{I}" stroke-width="5"/>
+<!-- rustige hoek -->
+<path d="M{gx1+40} 0H{ROOM_W}V560H{gx1+40}Z" fill="{I}" opacity=".13"/>
+<path d="M{gx1+40} 0V560" stroke="{I}" stroke-width="2" stroke-dasharray="6 10" opacity=".35"/>
+<circle class="lampglow" cx="3150" cy="250" r="120" fill="url(#glow)" opacity="0"/>
+<path d="M3150 210V160H3190" stroke="{I}" stroke-width="5" fill="none"/><path d="M3122 250L3134 210H3166L3178 250Z" fill="#FFFDF6" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
+<!-- vloer -->
+<rect x="1200" y="560" width="{ROOM_W-1200}" height="140" fill="{OAK}"/>{boards}
+<path d="M{gx1+40} 560H{ROOM_W}V700H{gx1-20}Z" fill="{I}" opacity=".13"/>
+<g class="beamwrap"><path class="beam" d="M{gx0} 560H{CUR}L{CUR+80} 700H{gx0+40}Z" fill="#FFE24A" opacity=".42"/></g>
+<path d="M1200 560H{ROOM_W}" stroke="{I}" stroke-width="6"/>
+<!-- dressoir -->
+<path d="M2730 470H2990V560H2730Z" fill="#C98B5E" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M2860 478V552M2838 515H2850M2870 515H2882" stroke="{I}" stroke-width="4" stroke-linecap="round"/>
+<path d="M2746 560V580M2974 560V580" stroke="{I}" stroke-width="8" stroke-linecap="round"/>
 {stool(1540)}{stool(1680)}{stool(1820)}
-<rect x="1200" y="0" width="38" height="700" fill="#2B2B2B"/><rect x="1200" y="0" width="38" height="700" fill="none" stroke="{I}" stroke-width="4"/>
-<rect x="1290" y="66" width="160" height="48" rx="10" fill="#FFFDF6" stroke="{I}" stroke-width="3"/><text x="1370" y="100" text-anchor="middle" class="lbl" fill="#9A7400" style="font-size:30px">volle zon</text>
-<rect x="{CUR+30}" y="66" width="290" height="48" rx="10" fill="#FFFDF6" stroke="{I}" stroke-width="3"/><text x="{CUR+175}" y="100" text-anchor="middle" class="lbl" fill="{I}" style="font-size:30px">fel, geen felle zon</text>
-<rect x="3036" y="66" width="180" height="48" rx="10" fill="#FFFDF6" stroke="{I}" stroke-width="3"/><text x="3126" y="100" text-anchor="middle" class="lbl" fill="{I}" style="font-size:30px">halfschaduw</text>
+{tag(1350, 160, 'volle zon', '#9A7400')}
+{tag(2640, 290, 'fel, geen felle zon', I)}
+{tag(3020, 190, 'halfschaduw', I)}
 '''
