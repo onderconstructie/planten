@@ -574,18 +574,18 @@ def room_svg(links):
 {serre_svg()}
 <!-- kat -->
 <g class="cat" opacity="0" transform="translate(127 596)">
-<g class="walk"><path class="tail" d="M-34 -30q-26-6-30-32" fill="none" stroke="var(--cat)" stroke-width="9" stroke-linecap="round"/>
-<g class="legs" stroke="var(--cat)" stroke-width="8" stroke-linecap="round"><path class="lg1" d="M-22 -14v14"/><path class="lg2" d="M-10 -14v14"/><path class="lg1" d="M14 -14v14"/><path class="lg2" d="M24 -14v14"/></g>
-<ellipse cx="0" cy="-26" rx="38" ry="18" fill="var(--cat)" stroke="{I}" stroke-width="4"/>
-<ellipse class="spot" cx="-6" cy="-30" rx="14" ry="9" fill="var(--spot)"/>
-<g transform="translate(38 -44)"><path d="M-14 -10l2-16 10 9ZM14 -10l-2-16-10 9Z" fill="var(--cat)" stroke="{I}" stroke-width="4" stroke-linejoin="round"/>
-<circle r="17" fill="var(--cat)" stroke="{I}" stroke-width="4"/><circle cx="-6" cy="-2" r="2.6" fill="{I}"/><circle cx="7" cy="-2" r="2.6" fill="{I}"/><path d="M-1 5l1 2 1-2" stroke="{I}" stroke-width="2" fill="none"/></g></g>
-<g class="lie" opacity="0"><path class="tail2" d="M30 -6q24 4 14-20" fill="none" stroke="var(--cat)" stroke-width="9" stroke-linecap="round"/>
-<path d="M-40 0c0-26 22-38 44-38s40 14 40 38Z" fill="var(--cat)" stroke="{I}" stroke-width="4" stroke-linejoin="round"/>
-<ellipse class="spot" cx="4" cy="-22" rx="14" ry="8" fill="var(--spot)"/>
-<g transform="translate(-36 -14)"><path d="M-13 -8l3-14 9 8ZM13 -8l-3-14-9 8Z" fill="var(--cat)" stroke="{I}" stroke-width="4" stroke-linejoin="round"/>
-<circle r="15" fill="var(--cat)" stroke="{I}" stroke-width="4"/><path d="M-8 0q3 3 6 0M2 0q3 3 6 0" stroke="{I}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-<text class="zzz" x="-30" y="-44" style="font:700 26px var(--hand)" fill="{I}">z z</text></g>
+<g class="walk"><g class="tail"><path d="M-34 -30C-52 -32 -58 -50 -50 -64C-46 -70 -40 -70 -40 -64" fill="none" stroke="{I}" stroke-width="13" stroke-linecap="round"/><path d="M-34 -30C-52 -32 -58 -50 -50 -64C-46 -70 -40 -70 -40 -64" fill="none" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round"/></g>
+<g class="legs"><g class="lg2"><path d="M-26 -16v12" stroke="{I}" stroke-width="13" stroke-linecap="round"/><path d="M-26 -16v12" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round"/></g><g class="lg1"><path d="M18 -16v12" stroke="{I}" stroke-width="13" stroke-linecap="round"/><path d="M18 -16v12" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round"/></g></g>
+<path d="M-40 -28C-41 -44 -22 -49 2 -47C22 -46 36 -42 38 -30C40 -17 28 -11 6 -11C-18 -11 -39 -13 -40 -28Z" fill="var(--cat)" stroke="{I}" stroke-width="4" stroke-linejoin="round"/>
+<path class="spot" d="M-24 -40C-18 -47 2 -47 6 -41C4 -34 -16 -33 -24 -40Z" fill="var(--spot)"/>
+<g class="legs"><g class="lg1"><path d="M-14 -13v9" stroke="{I}" stroke-width="13" stroke-linecap="round"/><path d="M-14 -13v9" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round"/></g><g class="lg2"><path d="M28 -13v9" stroke="{I}" stroke-width="13" stroke-linecap="round"/><path d="M28 -13v9" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round"/></g></g>
+<g transform="translate(40 -46)"><path d="M-15 -8C-17 -19 -15 -27 -11 -29C-6 -25 -3 -21 -2 -17Z" fill="var(--cat)" stroke="{I}" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 -8C17 -19 15 -27 11 -29C6 -25 3 -21 2 -17Z" fill="var(--cat)" stroke="{I}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-12 -12C-13 -19 -12 -23 -10.5 -24C-8 -21 -6 -19 -5.5 -16Z" fill="#F2A7A0"/><path d="M12 -12C13 -19 12 -23 10.5 -24C8 -21 6 -19 5.5 -16Z" fill="#F2A7A0"/><path d="M-18 2C-19 -11 -10 -18 0 -18C10 -18 19 -11 18 2C17 11 9 15 0 15C-9 15 -17 11 -18 2Z" fill="var(--cat)" stroke="{I}" stroke-width="3.5"/><ellipse cx="0" cy="7" rx="8.5" ry="6" fill="#FFFDF6" opacity=".45"/><ellipse cx="-6.5" cy="-1" rx="2.8" ry="3.6" fill="{I}"/><ellipse cx="7.5" cy="-1" rx="2.8" ry="3.6" fill="{I}"/><circle cx="-5.6" cy="-2.3" r="1" fill="#FFFDF6"/><circle cx="8.4" cy="-2.3" r="1" fill="#FFFDF6"/><path d="M-2.4 4.2h4.8l-2.4 2.8Z" fill="#E07A86" stroke="{I}" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 7q-2.5 3 -5.5 1.2M0 7q2.5 3 5.5 1.2" stroke="{I}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-9 6l-14 -2M-9 9l-14 3M9 6l14 -2M9 9l14 3" stroke="{I}" stroke-width="1.2" opacity=".55" stroke-linecap="round"/></g></g>
+<g class="lie" opacity="0"><g class="tail2"><path d="M38 -6C54 -8 56 -26 44 -30" fill="none" stroke="{I}" stroke-width="13" stroke-linecap="round"/><path d="M38 -6C54 -8 56 -26 44 -30" fill="none" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round"/></g>
+<path d="M-42 0C-44 -22 -24 -37 2 -37C27 -37 46 -24 46 0Z" fill="var(--cat)" stroke="{I}" stroke-width="4" stroke-linejoin="round"/>
+<path class="spot" d="M-6 -30C2 -36 22 -34 28 -26C22 -20 2 -21 -6 -30Z" fill="var(--spot)"/>
+<ellipse cx="-30" cy="-2" rx="9" ry="5" fill="var(--cat)" stroke="{I}" stroke-width="3"/><ellipse cx="-14" cy="-2" rx="9" ry="5" fill="var(--cat)" stroke="{I}" stroke-width="3"/>
+<g transform="translate(-36 -17)"><path d="M-15 -8C-17 -19 -15 -27 -11 -29C-6 -25 -3 -21 -2 -17Z" fill="var(--cat)" stroke="{I}" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 -8C17 -19 15 -27 11 -29C6 -25 3 -21 2 -17Z" fill="var(--cat)" stroke="{I}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-12 -12C-13 -19 -12 -23 -10.5 -24C-8 -21 -6 -19 -5.5 -16Z" fill="#F2A7A0"/><path d="M12 -12C13 -19 12 -23 10.5 -24C8 -21 6 -19 5.5 -16Z" fill="#F2A7A0"/><path d="M-18 2C-19 -11 -10 -18 0 -18C10 -18 19 -11 18 2C17 11 9 15 0 15C-9 15 -17 11 -18 2Z" fill="var(--cat)" stroke="{I}" stroke-width="3.5"/><ellipse cx="0" cy="7" rx="8.5" ry="6" fill="#FFFDF6" opacity=".45"/><path d="M-10 0q3.5 3.5 7 0M3 0q3.5 3.5 7 0" stroke="{I}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-2.4 4.2h4.8l-2.4 2.8Z" fill="#E07A86" stroke="{I}" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 7q-2.5 3 -5.5 1.2M0 7q2.5 3 5.5 1.2" stroke="{I}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-9 6l-14 -2M-9 9l-14 3M9 6l14 -2M9 9l14 3" stroke="{I}" stroke-width="1.2" opacity=".55" stroke-linecap="round"/></g>
+<text class="zzz" x="-30" y="-50" style="font:700 26px var(--hand)" fill="{I}">z z</text></g>
 </g>
 {kattenbak_voor()}<rect class="nightveil" width="{ROOM_W}" height="700" fill="#1F2A4D" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
 <!-- labels -->
@@ -689,7 +689,7 @@ svg.room .cat{--cat:#E39B5B;--spot:#F2C08F;pointer-events:none;outline:none}
 svg.room .cat.home{pointer-events:auto;cursor:pointer}
 svg.room .cat.home:hover .lie{filter:drop-shadow(0 0 6px rgba(255,214,10,.9))}
 svg.room .cat:focus-visible .lie{filter:drop-shadow(0 0 0 #5B2A9E) drop-shadow(0 0 4px #5B2A9E)}
-svg.room .cat .legs path{transform-box:fill-box;transform-origin:50% 0}
+svg.room .cat .legs>g{transform-box:fill-box;transform-origin:50% 0}
 svg.room .cat.walking .lg1{animation:leg .36s ease-in-out infinite alternate}
 svg.room .cat.walking .lg2{animation:leg .36s ease-in-out infinite alternate-reverse}
 @keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}

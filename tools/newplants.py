@@ -475,7 +475,7 @@ NEW = [
        prop=('blad', 'Blad of takje', 'eerst laten drogen, dan op de grond'),
        tox=('Giftig voor katten en honden', ''),
        recap=[('Licht', 'veel, wat zon', Y), ('Water', 'weinig, laten uitdrogen', B), ('Winter', 'koel en droog', '#8FD3D5'), ('Stekken', 'blad of takje', P), ('Kat', 'giftig', R), ('Type', 'vetplant', G)],
-       spot=(1820, 556, 0.48), tagtxt='veel licht, wat zon', zone='zon'),
+       spot=(1817, 480, 0.46), tagtxt='veel licht, wat zon', zone='zon'),
   dict(slug='watercastanje', air=(['formaldehyde'], 'Al Qassimi & Jung, 2022'), name='Watercastanje', common='de watercastanje (ook geldboom)', sci='Pachira aquatica', art=watercastanje_art, propleaf=_pl('#5DBB72'), h2size=11,
        light=('indirect', '', 'veel licht, geen felle middagzon'),
        water=('Matig', 'als de bovenlaag droog is', 'nooit water laten staan', None),
@@ -515,7 +515,7 @@ NEW = [
        prop=('water', 'Stekken', 'een topje wortelt snel in water'),
        tox=('Giftig voor katten en honden', ''),
        recap=[('Licht', 'veel, wat zon', Y), ('Water', 'vochtig houden', B), ('Snoeien', 'toppen', G), ('Winter', 'warm en licht', '#8FD3D5'), ('Stekken', 'topje in water', P), ('Kat', 'giftig', R)],
-       spot=(1680, 556, 0.5), tagtxt='veel licht, wat zon', zone='zon'),
+       spot=(1678, 545, 0.48), tagtxt='veel licht, wat zon', zone='zon'),
   dict(slug='zz-plant', air=(['benzeen', 'tolueen', 'ethylbenzeen', 'xyleen'], 'Sriprapat & Thiravetyan, 2013'), name='ZZ-plant', common='de ZZ-plant', sci='Zamioculcas zamiifolia', art=zz_art, propleaf=_pl('#2C7A45', 30, 11), h2size=10,
        light=('half', 'Weinig tot veel', 'maar geen felle zon'),
        water=('Zeer weinig', 'laat volledig uitdrogen', 'haar knollen slaan water op', None),
@@ -531,7 +531,7 @@ NEW = [
        prop=('kindje', 'Kindjes', 'losmaken en apart oppotten'),
        tox=('Giftig voor katten en honden', 'vooral de schil'),
        recap=[('Licht', 'volle zon', Y), ('Water', 'weinig, laten uitdrogen', B), ('Winter', 'bijna geen water', '#8FD3D5'), ('Groei', 'pot af en toe draaien', G), ('Vermeerderen', 'kindjes', P), ('Kat', 'giftig', R)],
-       spot=(1540, 556, 0.48), tagtxt='volle zon', zone='zon'),
+       spot=(1541, 610, 0.46), tagtxt='volle zon', zone='zon'),
   dict(slug='benjamin', air=(['formaldehyde', 'tolueen', 'xyleen'], 'NASA 1989, Wolverton 1993'), name='Benjamin', common='de benjamin (treurvijg)', sci='Ficus benjamina', art=benjamin_art, propleaf=_pl('#4F9A5C', 26, 9),
        light=('veel', '', 'geen felle middagzon'),
        water=('Matig', 'als de bovenlaag droog is', 'niet laten staan in water', None),
@@ -642,12 +642,49 @@ def serre_svg():
 <path d="M2990 470H3250V560H2990Z" fill="#C98B5E" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
 <path d="M3120 478V552M3098 515H3110M3130 515H3142" stroke="{I}" stroke-width="4" stroke-linecap="round"/>
 <path d="M3006 560V580M3234 560V580" stroke="{I}" stroke-width="8" stroke-linecap="round"/>
-{stool(1540)}{stool(1680)}{stool(1820)}
+{plantentrap()}
 {tag(1350, 160, 'volle zon', '#9A7400')}
 {tag(2760, 290, 'fel, geen felle zon', I)}
 {tag(3280, 190, 'halfschaduw', I)}
 {kattenbak_achter()}
 '''
+
+# ---------- vintage plantentrap (smeedijzer, houten planken) ----------
+def _spiral(cx, cy, r, turns=1.25, flip=1, start=0.0):
+    pts = []
+    n = 40
+    for k in range(n + 1):
+        u = k / n
+        a = start + flip * u * turns * 2 * _m.pi
+        rr = r * (1 - .78 * u)
+        pts.append((cx + _m.cos(a) * rr, cy + _m.sin(a) * rr))
+    return 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
+
+def plantentrap():
+    I, IRON, WOOD, BRASS = INK, '#2E3A30', '#B9824F', '#C9A23E'
+    shelves = [(1474, 1608, 610), (1610, 1746, 545), (1748, 1886, 480)]
+    posts = [(1480, 610), (1606, 610), (1614, 545), (1742, 545), (1752, 480), (1880, 480)]
+    out = ''
+    for x, y in posts:
+        out += f'<path d="M{x} {y}V686" stroke="{I}" stroke-width="10" stroke-linecap="round"/><path d="M{x} {y}V686" stroke="{IRON}" stroke-width="5" stroke-linecap="round"/>'
+    # krullen onder elke plank
+    for (x0, x1, y) in shelves:
+        mid = (x0 + x1) / 2
+        for d, cx in ((1, x0 + 34), (-1, x1 - 34)):
+            sp = _spiral(cx, y + 34, 22, 1.2, -d, _m.pi / 2 * (1 if d > 0 else 1))
+            out += f'<path d="{sp}" stroke="{I}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="{sp}" stroke="{IRON}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+        out += f'<path d="M{x0+8} {y+12}Q{mid} {y+30} {x1-8} {y+12}" stroke="{I}" stroke-width="8" fill="none"/><path d="M{x0+8} {y+12}Q{mid} {y+30} {x1-8} {y+12}" stroke="{IRON}" stroke-width="4" fill="none"/>'
+    # onderste dwarsligger met ringen
+    out += f'<path d="M1480 664H1880" stroke="{I}" stroke-width="9"/><path d="M1480 664H1880" stroke="{IRON}" stroke-width="4"/>'
+    out += ''.join(f'<circle cx="{x}" cy="664" r="9" fill="none" stroke="{I}" stroke-width="6"/><circle cx="{x}" cy="664" r="9" fill="none" stroke="{BRASS}" stroke-width="2.5"/>' for x in (1543, 1678, 1814))
+    # houten planken met een randje
+    for (x0, x1, y) in shelves:
+        out += (f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="13" rx="3" fill="{WOOD}" stroke="{I}" stroke-width="4"/>'
+                f'<path d="M{x0+6} {y+4}H{x1-6}" stroke="#E2B988" stroke-width="2" opacity=".8"/>')
+    # koperen bolvoetjes en knopjes
+    out += ''.join(f'<circle cx="{x}" cy="688" r="7" fill="{BRASS}" stroke="{I}" stroke-width="3"/>' for x, _ in posts)
+    out += ''.join(f'<circle cx="{x}" cy="{y-4}" r="5" fill="{BRASS}" stroke="{I}" stroke-width="2.5"/>' for x, y in ((1480, 610), (1880, 480)))
+    return out
 
 # ---------- kattenbak, helemaal achteraan ----------
 KB = 3610
