@@ -214,6 +214,57 @@ def banaan_art():
             f'<path d="M140 232C140 200 144 176 150 150M160 232C160 200 156 176 150 150" stroke="#6E9A50" stroke-width="2" fill="none"/>')
     return _shadow() + f'<g transform="translate(150 240) scale(.84) translate(-150 -240)">{out[len(_shadow()):]}{stem}</g>' + _pot()
 
+
+def _arrow(x, y, rot, L, W, fill, vein='#BFE6C6', sw=3.5, inner=None, extra=''):
+    """Pijlvormig blad (alocasia, syngonium): steel hecht in de inham, punt naar boven."""
+    d = (f'M0 0L{-W*.62:.1f} {L*.2:.1f}C{-W*1.05:.1f} {-L*.18:.1f} {-W*.7:.1f} {-L*.72:.1f} 0 {-L:.1f}'
+         f'C{W*.7:.1f} {-L*.72:.1f} {W*1.05:.1f} {-L*.18:.1f} {W*.62:.1f} {L*.2:.1f}Z')
+    inn = f'<path d="{d}" transform="scale(.74) translate(0 {-L*.08:.1f})" fill="{inner}"/>' if inner else ''
+    vv = (f'<path d="M0 -4V{-L*.9:.1f}M0 0L{-W*.5:.1f} {L*.14:.1f}M0 0L{W*.5:.1f} {L*.14:.1f}" stroke="{vein}" stroke-width="{sw*.7:.1f}" fill="none" stroke-linecap="round"/>'
+          + ''.join(f'<path d="M0 {-L*t:.1f}Q{s_*W*.35:.1f} {-L*t-6:.1f} {s_*W*.72*(1-t*.6):.1f} {-L*(t+.12):.1f}" stroke="{vein}" stroke-width="{sw*.5:.1f}" fill="none"/>' for t in (.18, .38, .58) for s_ in (-1, 1)))
+    return f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f})"><path d="{d}" fill="{fill}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"/>{inn}{extra}{vv}</g>'
+
+def _stalk(x0, y0, x1, y1, bend, col='#4F8A43', w=6):
+    return f'<path d="M{x0} {y0}Q{(x0+x1)/2+bend:.0f} {(y0+y1)/2:.0f} {x1:.0f} {y1:.0f}" stroke="{INK}" stroke-width="{w+4}" fill="none" stroke-linecap="round"/><path d="M{x0} {y0}Q{(x0+x1)/2+bend:.0f} {(y0+y1)/2:.0f} {x1:.0f} {y1:.0f}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round"/>'
+
+def alocasia_art():
+    out = _shadow()
+    leaves = [(84, 150, -38, 118, 50), (214, 140, 36, 120, 50), (128, 96, -12, 132, 56), (178, 84, 14, 128, 54), (150, 150, 2, 96, 40)]
+    for (x, y, rot, L, W) in leaves:
+        out += _stalk(150, 240, x, y, (x - 150) * -.25)
+    for (x, y, rot, L, W) in leaves:
+        out += _arrow(x, y, rot, L, W, '#1F5A3A', vein='#A8D8B9', inner='#2A6E47')
+    return out + _pot()
+
+def syngonium_art():
+    out = _shadow()
+    leaves = [(70, 196, -62, 70, 34), (230, 196, 62, 70, 34), (96, 150, -40, 76, 36), (206, 146, 40, 78, 36), (122, 110, -18, 80, 38),
+              (182, 104, 18, 80, 38), (150, 132, 0, 74, 34), (150, 70, 4, 70, 32)]
+    for (x, y, rot, L, W) in leaves:
+        out += _stalk(150, 240, x, y + 4, (x - 150) * -.2, '#7DB65A', 5)
+    for k, (x, y, rot, L, W) in enumerate(leaves):
+        dots = ''.join(f'<circle cx="{(j%2*2-1)*W*.55*(1-t):.1f}" cy="{-L*t:.1f}" r="{2.2+j%2}" fill="#3E7D3A"/>' for j, t in enumerate((.1, .22, .34, .46, .6, .72)))
+        out += _arrow(x, y, rot, L, W, '#9CCB72', vein='#5D9B4A', inner='#E3F2C4', extra=dots, sw=3)
+    return out + _pot()
+
+def _holeleaf(x, y, rot, L, W, s=1):
+    out = f'M0 0C{-W:.1f} {-L*.18:.1f} {-W*1.02:.1f} {-L*.78:.1f} {-W*.1:.1f} {-L:.1f}C{W*.9:.1f} {-L*.86:.1f} {W:.1f} {-L*.2:.1f} 0 0Z'
+    holes = ''
+    for (hx, hy, rx, ry) in [(-.5, .32, .18, .08), (-.52, .58, .16, .07), (.48, .4, .18, .08), (.44, .66, .14, .06), (-.36, .8, .1, .05)]:
+        cx, cy, a, b = W * hx, -L * hy, W * rx * 1.6, L * ry
+        holes += f'M{cx-a:.1f} {cy:.1f}a{a:.1f} {b:.1f} 0 1 0 {2*a:.1f} 0a{a:.1f} {b:.1f} 0 1 0 {-2*a:.1f} 0Z'
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f})"><path d="{out}{holes}" fill-rule="evenodd" fill="#2F7A45" stroke="{INK}" stroke-width="3.2" stroke-linejoin="round"/>'
+            f'<path d="M0 -4Q{W*.05:.1f} {-L*.5:.1f} {-W*.08:.1f} {-L*.94:.1f}" stroke="#9FD3A8" stroke-width="2.4" fill="none"/></g>')
+
+def gatenplant_art():
+    out = _shadow()
+    leaves = [(78, 176, -58, 86, 40), (222, 170, 56, 88, 40), (104, 118, -30, 96, 44), (196, 112, 30, 96, 44), (150, 84, -2, 100, 44), (150, 182, 10, 70, 32)]
+    for (x, y, rot, L, W) in leaves:
+        out += _stalk(150, 240, x, y + 4, (x - 150) * -.3, '#4F8A43', 5)
+    for (x, y, rot, L, W) in leaves:
+        out += _holeleaf(x, y, rot, L, W)
+    return out + _pot()
+
 # ---------- iconen voor tips (viewBox 0 0 300 240) ----------
 
 def _icon(kind):
@@ -416,7 +467,7 @@ NEW = [
              ('Geduld', 'koffiebloem', 'Bloemen na een paar jaar', 'wit en geurig, daarna bessen')],
        tox=('Niet laten opeten', 'blad en bessen bevatten cafeïne'),
        recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'licht vochtig', B), ('Lucht', 'vochtig houden', '#8FD3D5'), ('Plaats', 'warm, geen tocht', G), ('Bloei', 'na een paar jaar', P), ('Kat', 'blad niet laten opeten', R)],
-       spot=(2860, 470, 0.52), tagtxt='veel licht, geen felle zon', zone='fel'),
+       spot=(3070, 470, 0.5), tagtxt='veel licht, geen felle zon', zone='fel'),
   dict(slug='geldboom', air=(['tolueen', 'xyleen', 'ethylbenzeen', 'benzeen'], 'RSC Advances, 2023'), name='Geldboom', common='de geldboom (jadeplant)', sci='Crassula ovata', art=geldboom_art, propleaf=_pl('#5E9E6A', 26, 14),
        light=('zon', 'Veel licht', 'een beetje zon mag'),
        water=('Weinig', 'laat de grond uitdrogen', 'in de winter ongeveer 1x per maand', 'maand'),
@@ -448,7 +499,7 @@ NEW = [
        prop=('scheuren', 'Scheuren', 'bij het verpotten'),
        tox=('Giftig voor huisdieren', 'irriteert mond en keel'),
        recap=[('Licht', 'halfschaduw', Y), ('Water', 'vochtig, ze toont dorst', B), ('Bloei', 'witte bloemen', 'var(--paper)'), ('Lucht', 'vochtig', '#8FD3D5'), ('Vermeerderen', 'scheuren', P), ('Kat', 'giftig', R)],
-       spot=(3090, 690, 0.64), tagtxt='halfschaduw', zone='schaduw'),
+       spot=(3350, 690, 0.64), tagtxt='halfschaduw', zone='schaduw'),
   dict(slug='pothos', air=(['benzeen', 'formaldehyde'], 'NASA, Wolverton'), name='Pothos', common='de pothos (drakenklimop)', sci='Epipremnum aureum', art=pothos_art, propleaf=lambda x, y, s=1: _heart(x, y - 34 * s, 0, 1.3 * s), h2size=11,
        light=('veel', '', 'hoe bonter, hoe meer licht ze wil'),
        water=('Als de bovenlaag droog is', 'liever te droog dan te nat', '', None),
@@ -472,7 +523,7 @@ NEW = [
        prop=('blad', 'Blaadje stekken', 'in de grond, met veel geduld'),
        tox=('Giftig voor huisdieren', 'irriteert mond en keel'),
        recap=[('Licht', 'weinig tot veel', Y), ('Water', 'zeer weinig', B), ('Blad', 'afstoffen', G), ('Groei', 'traag', '#8FD3D5'), ('Stekken', 'blaadje, met geduld', P), ('Kat', 'giftig', R)],
-       spot=(3180, 690, 0.48), tagtxt='weinig tot veel licht', zone='schaduw'),
+       spot=(3440, 690, 0.48), tagtxt='weinig tot veel licht', zone='schaduw'),
   dict(slug='aloe-vera', air=(['formaldehyde'], 'Wolverton (NASA), 1993'), name='Aloë vera', common='de aloë vera', sci='Aloe vera', art=aloe_art, propleaf=_pl('#7FAF86', 46, 12), h2size=14,
        light=('zon', 'Volle zon', 'hoe meer licht, hoe compacter'),
        water=('Weinig', 'laat de grond uitdrogen', 'in de winter bijna niets', 'maand'),
@@ -512,21 +563,45 @@ NEW = [
        tox=('Niet giftig', 'veilig voor de kat'),
        recap=[('Licht', 'zoveel als kan', Y), ('Water', 'veel in de zomer', B), ('Winter', 'minder water', '#8FD3D5'), ('Voeding', 'elke week, zomer', P), ('Vermeerderen', 'kindjes', G), ('Kat', 'niet giftig', O)],
        spot=(1405, 690, 0.96), tagtxt='zoveel licht als kan', zone='zon'),
+  dict(slug='alocasia', air=None, name='Alocasia', common='de alocasia (olifantsoor)', sci='Alocasia', art=alocasia_art, propleaf=lambda x, y, s=1: _arrow(x, y - 4, 0, 46 * s, 20 * s, '#1F5A3A', sw=3), h2size=14,
+       light=('indirect', '', 'veel licht, geen felle zon'),
+       water=('Matig', 'als de bovenste 2 cm droog zijn', 'nooit water laten staan: de knol rot', None),
+       tips=[('Lucht', 'warm', 'Warm en vochtig', 'minstens 18 °C, nevelen helpt'), ('Blad', 'geduld', 'Eén blad erbij, één eraf', 'normaal; in de winter rust ze'), ('Plaats', 'tocht', 'Geen tocht', '')],
+       prop=('kindje', 'Knolletjes', 'aan de wortels, apart oppotten'),
+       tox=('Giftig voor mens en dier', 'het sap irriteert mond en keel'),
+       recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'matig, nooit natte voeten', B), ('Lucht', 'warm en vochtig', '#8FD3D5'), ('Blad', 'één erbij, één eraf', G), ('Vermeerderen', 'knolletjes', P), ('Kat', 'giftig', R)],
+       spot=(2830, 690, 0.74), tagtxt='veel licht, warm, geen tocht', zone='fel'),
+  dict(slug='pijlpuntplant', air=(['benzeen', 'tolueen'], 'Yoo e.a. 2006, Irga e.a. 2013'), name='Pijlpuntplant', common='de pijlpuntplant', sci='Syngonium podophyllum', art=syngonium_art, propleaf=lambda x, y, s=1: _arrow(x, y - 4, 0, 40 * s, 18 * s, '#9CCB72', vein='#5D9B4A', inner='#E3F2C4', sw=3), h2size=10,
+       light=('veel', '', 'hoe lichter het blad, hoe meer licht'),
+       water=('Als de bovenlaag droog is', 'liever te droog dan te nat', '', None),
+       tips=[('Snoeien', 'top', 'Toppen', 'dan blijft hij compact'), ('Lucht', 'nevel', 'Houdt van vochtige lucht', '')],
+       prop=('water', 'Stekken', 'stukje stengel met een knoop in water'),
+       tox=('Giftig voor huisdieren', 'het sap irriteert'),
+       recap=[('Licht', 'veel, indirect', Y), ('Water', 'liever te droog', B), ('Snoeien', 'toppen', G), ('Lucht', 'vochtig', '#8FD3D5'), ('Stekken', 'knoop in water', P), ('Kat', 'giftig', R)],
+       spot=(2965, 690, 0.56), tagtxt='veel indirect licht', zone='fel'),
+  dict(slug='gatenplant', air=None, name='Gatenplant', common='de gatenplant', sci='Monstera adansonii', art=gatenplant_art, propleaf=lambda x, y, s=1: _holeleaf(x, y, 0, 46 * s, 20 * s), h2size=12,
+       light=('indirect', '', 'veel licht, geen felle zon'),
+       water=('Matig', 'als de bovenste 2 à 3 cm droog zijn', '', None),
+       tips=[('Groei', 'geduld', 'Meer gaten met de jaren', 'en met genoeg licht'), ('Groei', 'draai', 'Klimt of hangt', 'geef een stok of laat hangen')],
+       prop=('water', 'Stekken', 'stukje met een knoop en luchtwortel in water'),
+       tox=('Giftig voor huisdieren', 'het sap irriteert'),
+       recap=[('Licht', 'veel, geen felle zon', Y), ('Water', 'bovenste 2 à 3 cm droog', B), ('Groei', 'klimt of hangt', G), ('Gaten', 'met de jaren', '#8FD3D5'), ('Stekken', 'knoop in water', P), ('Kat', 'giftig', R)],
+       spot=(3190, 470, 0.5), tagtxt='veel licht, geen felle zon', zone='fel'),
 ]
 
 for _p in NEW:
     build_new(_p)
 
 # ---------- de living loopt verder: groot raam en een rustige hoek ----------
-ROOM_W = 3460
+ROOM_W = 3720
 
 def serre_svg():
     I = INK
     WALL, OAK, OAKLINE = '#F6EFE2', '#EBCB9C', '#D2A774'
-    gx0, gx1, y0, y1 = 1330, 2960, 92, 500
+    gx0, gx1, y0, y1 = 1330, 3220, 92, 500
     CUR = 2250
-    boards = ''.join(f'<path d="M{x} 560L{x + (x - 2200) * 0.12:.0f} 700" stroke="{OAKLINE}" stroke-width="3"/>' for x in range(1200, 3520, 110))
-    panes = [gx0, 1590, 1850, 2110, 2380, 2650, gx1]
+    boards = ''.join(f'<path d="M{x} 560L{x + (x - 2200) * 0.12:.0f} 700" stroke="{OAKLINE}" stroke-width="3"/>' for x in range(1200, 3800, 110))
+    panes = [gx0, 1590, 1850, 2110, 2380, 2650, 2935, gx1]
     mull = ''.join(f'<path d="M{x} {y0}V{y1}" stroke="{I}" stroke-width="7"/>' for x in panes[1:-1]) + f'<path d="M{gx0} 176H{gx1}" stroke="{I}" stroke-width="7"/>'
     roofs = ''
     for k, x in enumerate(range(gx0 - 40, gx1 + 40, 150)):
@@ -556,29 +631,29 @@ def serre_svg():
 <!-- rustige hoek -->
 <path d="M{gx1+40} 0H{ROOM_W}V560H{gx1+40}Z" fill="{I}" opacity=".13"/>
 <path d="M{gx1+40} 0V560" stroke="{I}" stroke-width="2" stroke-dasharray="6 10" opacity=".35"/>
-<circle class="lampglow" cx="3150" cy="250" r="120" fill="url(#glow)" opacity="0"/>
-<path d="M3150 210V160H3190" stroke="{I}" stroke-width="5" fill="none"/><path d="M3122 250L3134 210H3166L3178 250Z" fill="#FFFDF6" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
+<circle class="lampglow" cx="3410" cy="250" r="120" fill="url(#glow)" opacity="0"/>
+<path d="M3410 210V160H3450" stroke="{I}" stroke-width="5" fill="none"/><path d="M3382 250L3394 210H3426L3438 250Z" fill="#FFFDF6" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
 <!-- vloer -->
 <rect x="1200" y="560" width="{ROOM_W-1200}" height="140" fill="{OAK}"/>{boards}
 <path d="M{gx1+40} 560H{ROOM_W}V700H{gx1-20}Z" fill="{I}" opacity=".13"/>
 <g class="beamwrap"><path class="beam" d="M{gx0} 560H{CUR}L{CUR+80} 700H{gx0+40}Z" fill="#FFE24A" opacity=".42"/></g>
 <path d="M1200 560H{ROOM_W}" stroke="{I}" stroke-width="6"/>
 <!-- dressoir -->
-<path d="M2730 470H2990V560H2730Z" fill="#C98B5E" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
-<path d="M2860 478V552M2838 515H2850M2870 515H2882" stroke="{I}" stroke-width="4" stroke-linecap="round"/>
-<path d="M2746 560V580M2974 560V580" stroke="{I}" stroke-width="8" stroke-linecap="round"/>
+<path d="M2990 470H3250V560H2990Z" fill="#C98B5E" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M3120 478V552M3098 515H3110M3130 515H3142" stroke="{I}" stroke-width="4" stroke-linecap="round"/>
+<path d="M3006 560V580M3234 560V580" stroke="{I}" stroke-width="8" stroke-linecap="round"/>
 {stool(1540)}{stool(1680)}{stool(1820)}
 {tag(1350, 160, 'volle zon', '#9A7400')}
-{tag(2640, 290, 'fel, geen felle zon', I)}
-{tag(3020, 190, 'halfschaduw', I)}
+{tag(2760, 290, 'fel, geen felle zon', I)}
+{tag(3280, 190, 'halfschaduw', I)}
 {kattenbak_achter()}
 '''
 
 # ---------- kattenbak, helemaal achteraan ----------
-KB = 3350
+KB = 3610
 def kattenbak_achter():
     I = INK
-    paws = ''.join(f'<g transform="translate({x} {y}) rotate(-80)" fill="{I}" opacity=".18"><ellipse rx="6" ry="5"/><circle cx="-7" cy="-7" r="2.4"/><circle cx="0" cy="-10" r="2.4"/><circle cx="7" cy="-7" r="2.4"/></g>' for x, y in [(3200, 652), (3236, 640), (3272, 656)])
+    paws = ''.join(f'<g transform="translate({x} {y}) rotate(-80)" fill="{I}" opacity=".18"><ellipse rx="6" ry="5"/><circle cx="-7" cy="-7" r="2.4"/><circle cx="0" cy="-10" r="2.4"/><circle cx="7" cy="-7" r="2.4"/></g>' for x, y in [(3460, 652), (3496, 640), (3532, 656)])
     return (f'<rect x="{KB-96}" y="628" width="200" height="40" rx="12" fill="#9FC7B4" opacity=".55"/>{paws}'
             f'<path d="M{KB-70} 572H{KB+70}L{KB+64} 590H{KB-64}Z" fill="#7FA8C9" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>'
             f'<ellipse cx="{KB}" cy="592" rx="64" ry="9" fill="#E8D9B8" stroke="{I}" stroke-width="3"/>'

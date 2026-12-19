@@ -5,7 +5,7 @@ import sys, os, math
 
 OUT = sys.argv[1]
 ARTIFACT = '--artifact' in sys.argv
-ORDER = ['rubberboom', 'pannenkoekenplant', 'vrouwentong', 'graslelie', 'koffieplant', 'geldboom', 'watercastanje', 'paradijsvogelplant', 'vredeslelie', 'pothos', 'siernetel', 'zz-plant', 'aloe-vera', 'benjamin', 'kokospalm', 'vioolbladplant', 'bananenplant']  # volgorde voor swipen tussen planten; nieuwe plant hier toevoegen
+ORDER = ['rubberboom', 'pannenkoekenplant', 'vrouwentong', 'graslelie', 'koffieplant', 'geldboom', 'watercastanje', 'paradijsvogelplant', 'vredeslelie', 'pothos', 'siernetel', 'zz-plant', 'aloe-vera', 'benjamin', 'kokospalm', 'vioolbladplant', 'bananenplant', 'alocasia', 'pijlpuntplant', 'gatenplant']  # volgorde voor swipen tussen planten; nieuwe plant hier toevoegen
 import json
 INK = '#141414'
 
@@ -639,7 +639,7 @@ svg.room{display:block;height:clamp(380px,68vh,600px);width:auto;max-width:none}
 .get{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px auto 8px;text-align:center}.get-url button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}.get-url{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0;font:600 14px/1.3 var(--display)}.get-url button{font:700 14px/1 var(--display);padding:7px 12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);cursor:pointer}@media (display-mode:standalone){}
 .rooms{display:flex;gap:10px;justify-content:center;margin:6px auto 2px}.rooms button{font:800 16px/1 var(--display);padding:9px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}.rooms button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.rooms button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.rooms button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .mini{position:relative;width:max-content;margin:14px auto 4px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#F6EFE2;cursor:pointer;touch-action:none}
-.mini .minisvg{display:block;height:72px;width:auto}
+.mini .minisvg{display:block;width:min(calc(100vw - 38px),560px);height:auto}
 .mini .minisvg .gust{animation:none;stroke-dashoffset:0}
 .mini .vp{position:absolute;top:0;bottom:0;left:0;border:3px solid var(--ink);border-radius:6px;background:rgba(255,214,10,.28);box-sizing:border-box}
 .mini .hand{position:absolute;width:30px;height:33px;left:50%;bottom:-6px;margin-left:-15px;animation:nudge 1.4s ease-in-out infinite}
@@ -774,7 +774,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
 (function(){
  // start de kamer op gsm bij het raam, zodat je meteen planten ziet
  const w=document.querySelector('.roomwrap'),mini=document.getElementById('mini'),vp=document.getElementById('vp');
- (()=>{const bs=[...document.querySelectorAll('.rooms button')];const k=()=>w.scrollWidth/3460;
+ (()=>{const bs=[...document.querySelectorAll('.rooms button')];const k=()=>w.scrollWidth/3720;
   bs.forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.x*k();w.scrollTo({left:x?Math.min(x,w.scrollWidth-w.clientWidth):0,behavior:'smooth'})}));
   const upd=()=>{const mid=(w.scrollLeft+w.clientWidth/2)/k();bs.forEach(b=>b.setAttribute('aria-pressed',String((mid>=1236)===(+b.dataset.x>0))))};w.addEventListener('scroll',upd,{passive:true});upd();})();
  let start=0;
@@ -782,7 +782,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
   const over=w.scrollWidth>w.clientWidth+2;mini.classList.toggle('off',!over);if(!over)return;
   const mw=mini.clientWidth;vp.style.width=(w.clientWidth/w.scrollWidth*mw)+'px';vp.style.left=(w.scrollLeft/w.scrollWidth*mw)+'px';
  }
- try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/3460*w.scrollWidth-w.clientWidth/2); }catch(e){}
+ try{ if(w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,450/3720*w.scrollWidth-w.clientWidth/2); }catch(e){}
  start=w.scrollLeft;sync();
  w.addEventListener('scroll',()=>{sync();if(Math.abs(w.scrollLeft-start)>20)mini.classList.add('moved')},{passive:true});
  window.addEventListener('resize',sync);
@@ -896,11 +896,11 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
   if(Math.random()<.5){settle();return true}                    // blijft in het zonnetje liggen
   await hop(250,612,30);return false}
  async function kattenbak(){                          // helemaal achteraan zijn gevoeg doen
-  await walkTo(3250,610);await hop(3350,606,60);pos.f=-1;place();
+  await walkTo(3510,610);await hop(3610,606,60);pos.f=-1;place();
   sand&&sand.classList.add('on');await wait(1300);sand&&sand.classList.remove('on');
   await wait(900);stink&&stink.classList.add('on');await wait(2600);
   pos.f=1;place();sand&&sand.classList.add('on');await wait(1100);sand&&sand.classList.remove('on');
-  await hop(3440,612,50);setTimeout(()=>stink&&stink.classList.remove('on'),3000);
+  await hop(3700,612,50);setTimeout(()=>stink&&stink.classList.remove('on'),3000);
   setDoor(true);await walkTo(127,600,.6);cat.style.opacity=0;place();await wait(300);setDoor(false);state='out';busy=false;door.setAttribute('aria-label','Open de deur')}
  async function comeIn(){
   busy=true;furI=(furI+1)%FUR.length;

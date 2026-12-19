@@ -19,6 +19,9 @@ Korte geanimeerde plantenfiches, gebaseerd op handgetekende notities.
 - [Kokospalm](https://onderconstructie.github.io/planten/kokospalm/) (Cocos nucifera)
 - [Vioolbladplant](https://onderconstructie.github.io/planten/vioolbladplant/) (Ficus lyrata)
 - [Bananenplant](https://onderconstructie.github.io/planten/bananenplant/) (Musa)
+- [Alocasia](https://onderconstructie.github.io/planten/alocasia/) (Alocasia)
+- [Pijlpuntplant](https://onderconstructie.github.io/planten/pijlpuntplant/) (Syngonium podophyllum)
+- [Gatenplant](https://onderconstructie.github.io/planten/gatenplant/) (Monstera adansonii)
 
 
 De eerste fiches zijn zelf getekend. Op basis daarvan zijn de andere met Claude verder uitgewerkt (tools/newplants.py). De living loopt verder naar een groot raam, met plekken voor volle zon, fel licht achter vitrage en halfschaduw.
